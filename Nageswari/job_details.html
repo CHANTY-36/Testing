@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} | CareerConnect{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('index') }}">← Back to jobs</a>
+<article class="detail-card">
+    <span class="job-type">{{ job.job_type }}</span>
+    <h1>{{ job.title }}</h1>
+    <h3 class="company-name">{{ job.company }}</h3>
+    <p class="location">⌖ {{ job.location }}</p>
+    <hr>
+    <h2>Job description</h2>
+    <p class="description">{{ job.description }}</p>
+    {% if session.get('role') == 'admin' %}
+        <p class="muted">You are viewing this as an administrator.</p>
+    {% else %}
+        <form method="POST" action="{{ url_for('apply', job_id=job.id) }}">
+            <button type="submit">Apply for this job</button>
+        </form>
+    {% endif %}
+</article>
+{% endblock %}

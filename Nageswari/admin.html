@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | CareerConnect{% endblock %}
+{% block content %}
+<p class="eyebrow">PORTAL MANAGEMENT</p>
+<h1>Admin dashboard</h1>
+<p class="muted">Add job openings and review application counts.</p>
+
+<section class="admin-form">
+    <h2>Add a new job</h2>
+    <form method="POST" class="stack-form">
+        <label>Job title<input name="title" required placeholder="e.g. Junior Python Developer"></label>
+        <label>Company<input name="company" required placeholder="Company name"></label>
+        <label>Location<input name="location" required placeholder="e.g. Bengaluru or Remote"></label>
+        <label>Job type
+            <select name="job_type" required>
+                <option value="">Choose a type</option>
+                <option>Full-time</option><option>Part-time</option>
+                <option>Internship</option><option>Contract</option>
+            </select>
+        </label>
+        <label>Description<textarea name="description" rows="4" required placeholder="Describe the role and requirements"></textarea></label>
+        <button type="submit">Add Job</button>
+    </form>
+</section>
+
+<h2 class="admin-list-title">Current job listings</h2>
+<div class="table-wrap">
+<table>
+    <thead><tr><th>Job</th><th>Company</th><th>Applications</th><th>Action</th></tr></thead>
+    <tbody>
+    {% for job in jobs %}
+    <tr>
+        <td>{{ job.title }}</td><td>{{ job.company }}</td><td>{{ job.application_count }}</td>
+        <td>
+            <form method="POST" action="{{ url_for('delete_job', job_id=job.id) }}" onsubmit="return confirm('Delete this job and its applications?');">
+                <button class="danger-button" type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">No job listings yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}
