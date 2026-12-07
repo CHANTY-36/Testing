@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10162b">
+  <title>Interactive Resume | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="midnight">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Resume home"><span class="brand-mark">✦</span><span>MY <b>PROFILE</b></span></a>
+    <div class="top-progress"><span id="progressLabel">WELCOME</span><div class="progress-track"><i id="progressFill"></i></div></div>
+    <button class="menu-button" id="menuButton" aria-label="Open navigation">☰</button>
+  </header>
+
+  <nav class="side-nav" id="sideNav" aria-label="Resume sections">
+    <button class="nav-dot active" data-go="0"><span>Welcome</span></button>
+    <button class="nav-dot" data-go="1"><span>Introduction</span></button>
+    <button class="nav-dot" data-go="2"><span>Skills</span></button>
+    <button class="nav-dot" data-go="3"><span>Education</span></button>
+    <button class="nav-dot" data-go="4"><span>Training</span></button>
+    <button class="nav-dot" data-go="5"><span>Career</span></button>
+    <button class="nav-dot" data-go="6"><span>Interests</span></button>
+    <button class="nav-dot" data-go="7"><span>Contact</span></button>
+  </nav>
+
+  <main id="app">
+    <!-- 1. Welcome -->
+    <section class="page welcome-page active" data-page="0">
+      <div class="welcome-orbit orbit-a"></div><div class="welcome-orbit orbit-b"></div>
+      <div class="welcome-content">
+        <p class="eyebrow reveal-line"><span class="eyebrow-line"></span> A PERSONAL PORTFOLIO EXPERIENCE</p>
+        <h1 class="hero-title" aria-label="Welcome to explore my resume">
+          <span class="word word-one">WELCOME</span>
+          <span class="word word-two">TO</span>
+          <span class="word word-three">EXPLORE</span>
+          <span class="word word-four">MY</span>
+          <span class="word word-five">RESUME<span class="hero-period">.</span></span>
+        </h1>
+        <p class="welcome-sub">A little introduction. A lot of ambition.</p>
+        <div class="theme-choice">
+          <span class="theme-prompt">CHOOSE YOUR EXPERIENCE</span>
+          <button class="theme-ball midnight-ball selected" data-theme-choice="midnight" aria-label="Choose midnight blue theme" title="Midnight blue"></button>
+          <button class="theme-ball ivory-ball" data-theme-choice="ivory" aria-label="Choose ivory and emerald theme" title="Ivory and emerald"></button>
+          <span class="theme-name" id="themeName">MIDNIGHT BLUE</span>
+        </div>
+        <button class="primary-button explore-button" data-next="1"><span>Explore my profile</span><b>↗</b></button>
+        <div class="welcome-foot"><span>SCROLL THROUGH MY STORY</span><span class="foot-line"></span><span>01 — 08</span></div>
+      </div>
+      <div class="hero-side-note">CURIOUS MIND · CONTINUOUS LEARNING</div>
+    </section>
+
+    <!-- 2. Introduction -->
+    <section class="page intro-page" data-page="1">
+      <div class="section-kicker">01 / A NOTE TO YOU</div>
+      <div class="letter-wrap">
+        <div class="letter-top"><span class="wax">✦</span><span>PERSONAL MESSAGE</span><span class="letter-date">A NOTE FROM ME</span></div>
+        <div class="letter-paper">
+          <p class="letter-greeting" id="letterGreeting"></p>
+          <div class="typed-message" id="typedMessage" aria-live="polite"></div>
+          <p class="letter-sign" id="letterSign"></p>
+          <span class="typing-caret" id="typingCaret"></span>
+        </div>
+        <div class="letter-actions">
+          <button class="primary-button" id="interestingButton" disabled><span>I'm interested</span><b>↗</b></button>
+          <button class="quiet-button" id="notInterestedButton">Not interested</button>
+        </div>
+      </div>
+      <div class="page-number">02 <span>/</span> 08</div>
+    </section>
+
+    <!-- 3. Skills -->
+    <section class="page skills-page" data-page="2">
+      <div class="section-heading">
+        <div><p class="section-kicker">02 / WHAT I CAN DO</p><h2>Skills & <em>strengths.</em></h2></div>
+        <p class="heading-note">A growing toolkit built through learning, practice and curiosity.</p>
+      </div>
+      <div class="skills-layout">
+        <article class="computer-panel">
+          <div class="panel-heading"><span class="panel-icon">⌘</span><div><small>TECHNICAL TOOLKIT</small><h3>Computer Skills</h3></div><span class="panel-count">06</span></div>
+          <div class="computer-skills">
+            <div class="computer-skill"><span class="skill-index">01</span><span class="skill-symbol">〈/〉</span><b>HTML</b><span class="skill-arrow">↗</span></div>
+            <div class="computer-skill"><span class="skill-index">02</span><span class="skill-symbol">✳</span><b>CSS</b><span class="skill-arrow">↗</span></div>
+            <div class="computer-skill"><span class="skill-index">03</span><span class="skill-symbol">₱</span><b>PHP</b><span class="skill-arrow">↗</span></div>
+            <div class="computer-skill"><span class="skill-index">04</span><span class="skill-symbol">▤</span><b>SQL</b><span class="skill-arrow">↗</span></div>
+            <div class="computer-skill"><span class="skill-index">05</span><span class="skill-symbol">▦</span><b>MS Office</b><span class="skill-arrow">↗</span></div>
+            <div class="computer-skill"><span class="skill-index">06</span><span class="skill-symbol">Py</span><b>Python</b><span class="skill-arrow">↗</span></div>
+          </div>
+          <p class="panel-footnote">HTML · CSS · PHP · SQL · MS Word · Excel · PowerPoint · Basic Python</p>
+        </article>
+        <div class="strength-stack">
+          <article class="strength-card communication"><span class="strength-number">A</span><span class="strength-icon">↗</span><small>PEOPLE & IDEAS</small><h3>Communication<br>Skills</h3><p>Sharing ideas clearly and listening with attention.</p></article>
+          <article class="strength-card soft"><span class="strength-number">B</span><span class="strength-icon">✧</span><small>PERSONAL APPROACH</small><h3>Soft<br>Skills</h3><p>Adaptability, responsibility and a positive attitude.</p></article>
+          <article class="strength-card finance"><span class="strength-number">C</span><span class="strength-icon">◎</span><small>BUSINESS KNOWLEDGE</small><h3>Accounting<br>& Finance</h3><p>Understanding basic accounting and financial concepts.</p></article>
+        </div>
+      </div>
+      <div class="page-bottom"><span class="page-number">03 <span>/</span> 08</span><button class="text-button" data-next="3">Next: Education <b>→</b></button></div>
+    </section>
+
+    <!-- 4. Education -->
+    <section class="page education-page" data-page="3">
+      <div class="section-heading">
+        <div><p class="section-kicker">03 / MY ACADEMIC JOURNEY</p><h2>Education & <em>milestones.</em></h2></div>
+        <p class="heading-note">Three stages that shaped my learning journey.</p>
+      </div>
+      <div class="education-list">
+        <article class="education-card">
+          <div class="edu-stage"><span>01</span><small>UNDERGRADUATE</small></div>
+          <div class="edu-details"><h3>Bachelor of Commerce <em>(Computer Applications)</em></h3><p>S.V. Arts College — Sri Venkateswara University, Tirupati</p><strong>80% <small>ACADEMIC SCORE</small></strong></div>
+          <div class="edu-images"><div class="image-slot"><span>＋</span><b>Institution image</b><small>Replace with college photo</small></div><div class="image-slot"><span>＋</span><b>Marks memo</b><small>Replace with marks memo</small></div></div>
+        </article>
+        <article class="education-card">
+          <div class="edu-stage"><span>02</span><small>INTERMEDIATE</small></div>
+          <div class="edu-details"><h3>Intermediate <em>(12th Grade)</em></h3><p>Seicom Degree College — Board of Intermediate Education, Tirupati</p><strong>87% <small>ACADEMIC SCORE</small></strong></div>
+          <div class="edu-images"><div class="image-slot"><span>＋</span><b>Institution image</b><small>Replace with college photo</small></div><div class="image-slot"><span>＋</span><b>Marks memo</b><small>Replace with marks memo</small></div></div>
+        </article>
+        <article class="education-card">
+          <div class="edu-stage"><span>03</span><small>SCHOOLING</small></div>
+          <div class="edu-details"><h3>SSC <em>(10th Grade)</em></h3><p>S.V.C. High School, Bhavani Nagar, Tirupati</p><strong>— <small>ACADEMIC SCORE</small></strong></div>
+          <div class="edu-images"><div class="image-slot"><span>＋</span><b>Institution image</b><small>Replace with school photo</small></div><div class="image-slot"><span>＋</span><b>Marks memo</b><small>Replace with marks memo</small></div></div>
+        </article>
+      </div>
+      <div class="page-bottom"><span class="page-number">04 <span>/</span> 08</span><button class="text-button" data-next="4">Next: Training <b>→</b></button></div>
+    </section>
+
+    <!-- 5. Training - compact single viewport -->
+    <section class="page training-page" data-page="4">
+      <div class="training-shell">
+        <div class="section-kicker">04 / LEARNING IN ACTION</div>
+        <div class="training-title-row"><div><h2>Training & <em>certification.</em></h2><p class="training-subtitle">Building practical knowledge, one skill at a time.</p></div><div class="certificate-stamp">COMPLETED<br><b>✦</b></div></div>
+        <div class="training-content">
+          <div class="training-copy">
+            <span class="training-label">SHORT-TERM INTERNSHIP</span>
+            <h3>Python Full Stack<br>Development</h3>
+            <p>Completed practical training in Python Full Stack Development. Gained knowledge of Python, HTML, CSS3, Bootstrap 5, MySQL, OOPS and Django.</p>
+            <p>Developed basic technical and programming skills through hands-on learning.</p>
+            <div class="tech-tags"><span>PYTHON</span><span>HTML & CSS3</span><span>BOOTSTRAP 5</span><span>MYSQL</span><span>OOPS</span><span>DJANGO</span></div>
+          </div>
+          <div class="certificate-area"><div class="certificate-placeholder"><span class="cert-star">✦</span><b>Certificate image</b><small>Replace this area with your internship certificate</small><span class="cert-corner">CERTIFICATE</span></div></div>
+        </div>
+        <div class="training-footer"><span>LEARN · BUILD · IMPROVE</span><button class="text-button" data-next="5">Next: Career <b>→</b></button></div>
+      </div>
+      <div class="page-number">05 <span>/</span> 08</div>
+    </section>
+
+    <!-- 6. Career -->
+    <section class="page career-page" data-page="5">
+      <div class="career-art"><div class="career-ring"></div><div class="career-monogram">01<span>→</span></div><div class="career-caption">THE NEXT CHAPTER</div></div>
+      <div class="career-copy"><p class="section-kicker">05 / WHERE I AM HEADED</p><span class="status-pill"><i></i> OPEN TO OPPORTUNITIES</span><h2>Ready to learn.<br><em>Ready to contribute.</em></h2><h3>Fresher</h3><p>Seeking an opportunity to apply my knowledge and skills in a professional environment, take on new responsibilities, and contribute to organizational growth while developing my career.</p><button class="text-button" data-next="6">Next: Interests <b>→</b></button></div>
+      <div class="page-number">06 <span>/</span> 08</div>
+    </section>
+
+    <!-- 7. Hobbies -->
+    <section class="page interests-page" data-page="6">
+      <div class="section-heading"><div><p class="section-kicker">06 / OUTSIDE THE CLASSROOM</p><h2>Curiosity is my <em>hobby.</em></h2></div><p class="heading-note">Things that keep me exploring, learning and creating.</p></div>
+      <div class="interest-grid">
+        <article class="interest-card"><div class="interest-visual news-visual"><span>THE DAILY</span><b>NEWS<br>ROOM</b><i>✦</i></div><small>01 / STAY INFORMED</small><h3>Reading news articles</h3><p>Keeping up with current affairs and the world around me.</p></article>
+        <article class="interest-card"><div class="interest-visual tech-visual"><span>0101</span><b>FUTURE<br>FORWARD</b><i>⌘</i></div><small>02 / KEEP DISCOVERING</small><h3>Exploring latest technologies</h3><p>Discovering new tools, ideas and emerging technologies.</p></article>
+        <article class="interest-card"><div class="interest-visual ai-visual"><span>HUMAN + AI</span><b>IMAGINE<br>MORE</b><i>✧</i></div><small>03 / CREATE & EXPERIMENT</small><h3>Working with AI</h3><p>Exploring AI tools and finding creative ways to use them.</p></article>
+      </div>
+      <div class="page-bottom"><span class="page-number">07 <span>/</span> 08</span><button class="text-button" data-next="7">Next: Contact <b>→</b></button></div>
+    </section>
+
+    <!-- 8. Contact -->
+    <section class="page contact-page" data-page="7">
+      <div class="contact-left"><p class="section-kicker">07 / LET'S CONNECT</p><h2>Good things<br>start with a <em>hello.</em></h2><p class="contact-intro">Thank you for taking the time to explore my profile. I would be glad to connect and discuss opportunities.</p>
+        <div class="contact-items"><a href="tel:+910000000000"><span>☎</span><div><small>PHONE</small><b>+91 XXXXX XXXXX</b></div></a><a href="mailto:yourname@example.com"><span>✉</span><div><small>EMAIL</small><b>yourname@example.com</b></div></a><div><span>⌖</span><div><small>LOCATION</small><b>Tirupati, Andhra Pradesh</b></div></div></div>
+        <button class="primary-button resume-button" id="openResume"><span>View my full resume</span><b>↗</b></button>
+      </div>
+      <div class="contact-right"><div class="contact-orbit"></div><div class="contact-card"><span class="contact-card-top">THANK YOU FOR VISITING</span><div class="contact-star">✦</div><h3>Let's make<br>an impact.</h3><p>Open to learning, collaboration<br>and new opportunities.</p><span class="contact-card-bottom">YOUR NEXT TEAMMATE?</span></div><span class="contact-side-label">AVAILABLE FOR THE NEXT CHAPTER</span></div>
+      <div class="page-number">08 <span>/</span> 08</div>
+    </section>
+  </main>
+
+  <div class="modal" id="resumeModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card"><button class="modal-close" id="closeResume" aria-label="Close">×</button><p class="section-kicker">FULL RESUME</p><div class="resume-placeholder"><span>＋</span><b>Resume image / PDF preview</b><small>Replace the placeholder with your resume file in the project folder.</small></div><p class="modal-hint">Add your resume file and update the link in <code>index.html</code>.</p></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
