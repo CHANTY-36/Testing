@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101027" />
+  <title>A Little Surprise, Buddy ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <main class="stage">
+    <section class="screen active" id="welcome">
+      <div class="eyebrow reveal" style="--delay:.1s">A tiny mystery for you</div>
+      <div class="sparkle-mark reveal" style="--delay:.25s">✦</div>
+      <h1 class="hero-title reveal" style="--delay:.4s">Hey, Buddy<span class="pink">!</span></h1>
+      <p class="lead reveal" style="--delay:.65s">Something special is waiting for you<span class="dots">...</span></p>
+      <p class="subtle reveal" style="--delay:.85s">But first, you have to follow a little trail.</p>
+      <button class="primary-btn reveal" style="--delay:1s" data-next="whatsapp">Discover your surprise <span>↗</span></button>
+      <div class="tiny-note reveal" style="--delay:1.2s">Made with a little mischief & a lot of friendship</div>
+    </section>
+
+    <section class="screen" id="whatsapp">
+      <div class="round-icon reveal">✉</div>
+      <div class="eyebrow reveal" style="--delay:.12s">Step two · one quick stop</div>
+      <h2 class="section-title reveal" style="--delay:.25s">Your surprise is<br><em>almost</em> within reach.</h2>
+      <p class="body-copy reveal" style="--delay:.45s">Tap the button below to open WhatsApp. Send the little message—or simply come back here after it opens.</p>
+      <a class="whatsapp-btn reveal" style="--delay:.65s" id="whatsappLink" href="https://wa.me/?text=I%27m%20ready%20for%20my%20surprise%20%F0%9F%91%80" target="_blank" rel="noopener"> <span class="wa-symbol">◉</span> Open WhatsApp</a>
+      <button class="text-btn reveal" style="--delay:.85s" data-next="prank">I’m back — what’s next? <span>→</span></button>
+    </section>
+
+    <section class="screen" id="prank">
+      <div class="eyebrow reveal">Plot twist incoming</div>
+      <div class="laugh-icon reveal" style="--delay:.12s">😂</div>
+      <h2 class="prank-title reveal" style="--delay:.28s">Don't expect<br><span>anything</span> from me!</h2>
+      <p class="prank-copy reveal" style="--delay:.5s">It’s a prank, buddy! Go and study hard. 📚</p>
+      <p class="subtle reveal" style="--delay:.7s">Yes, you really followed all these steps for this.</p>
+      <button class="primary-btn reveal" style="--delay:.9s" data-next="loading">Okay, you got me <span>😂</span></button>
+    </section>
+
+    <section class="screen" id="loading">
+      <div class="loader-orbit"><span></span><span></span><span></span></div>
+      <div class="eyebrow reveal">Wait a moment</div>
+      <h2 class="loading-title reveal" style="--delay:.2s">Something lovely<br>is loading<span class="dots">...</span></h2>
+      <p class="body-copy reveal" style="--delay:.45s">The prank is over. Now, a little something from the heart.</p>
+      <div class="progress-track reveal" style="--delay:.7s"><div class="progress-fill"></div></div>
+      <p class="loading-caption reveal" style="--delay:.85s">Just for you, buddy ✨</p>
+    </section>
+
+    <section class="screen final-screen" id="final">
+      <div class="eyebrow reveal">And now, the real surprise</div>
+      <div class="photo-frame reveal" style="--delay:.2s">
+        <!-- Replace this placeholder with your friend's photo:
+             Put the image in this folder and change src to "friend.jpg". -->
+        <img src="friend-photo-placeholder.svg" alt="Your friend's photo placeholder" id="friendPhoto">
+        <span class="photo-label">YOUR FAVOURITE HUMAN</span>
+      </div>
+      <p class="reveal reveal-message" style="--delay:.4s">Okay, jokes apart...</p>
+      <h2 class="final-heading reveal" style="--delay:.55s">Some people make life<br><em>a little brighter.</em></h2>
+      <p class="quote-intro reveal" style="--delay:.75s">And you, buddy, are one of those people. Here’s a little reminder of how much a genuine friendship can mean:</p>
+      <blockquote class="quote-card reveal" style="--delay:.95s">
+        <span class="quote-mark">“</span>
+        <p id="friendshipQuote">YOUR FRIENDSHIP QUOTE GOES HERE</p>
+        <span class="quote-mark closing">”</span>
+      </blockquote>
+      <p class="signature reveal" style="--delay:1.15s">Stay awesome. Keep smiling. ❤️</p>
+      <button class="text-btn restart-btn reveal" style="--delay:1.35s" id="restart">Replay the little adventure ↺</button>
+    </section>
+  </main>
+  <div class="bottom-glow"></div>
+  <script src="script.js"></script>
+</body>
+</html>
