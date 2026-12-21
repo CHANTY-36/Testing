@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0618" />
+  <title>A Little Surprise, Buddy ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <main class="stage">
+    <section class="screen active" id="welcome">
+      <div class="eyebrow">A tiny mystery for you</div>
+      <div class="sparkle-mark">✦</div>
+      <h1 class="hero-title">Hey, Buddy<span class="pink">!</span></h1>
+      <p class="lead">Something special is waiting for you<span class="dots">...</span></p>
+      <p class="subtle">But first, you have to follow a little trail.</p>
+      <button class="primary-btn" data-next="prank">Continue to your surprise <span>↗</span></button>
+      <div class="tiny-note">Made with a little mischief &amp; a lot of friendship</div>
+    </section>
+
+    <section class="screen" id="prank">
+      <div class="eyebrow">Plot twist incoming</div>
+      <div class="laugh-icon">😂</div>
+      <h2 class="prank-title">Don't expect<br><span>anything</span> from me!</h2>
+      <p class="prank-copy">It’s a prank, buddy! Go and study hard. 📚</p>
+      <p class="subtle">Yes, you really followed all these steps for this.</p>
+      <button class="primary-btn" data-next="loading">Okay, you got me <span>😂</span></button>
+    </section>
+
+    <section class="screen" id="loading">
+      <div class="loader-orbit"><span></span><span></span><span></span></div>
+      <div class="eyebrow">Wait a moment</div>
+      <h2 class="loading-title">Something lovely<br><span>is loading</span><span class="dots">...</span></h2>
+      <p class="body-copy">The prank is over. Now, a little something from the heart.</p>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <p class="loading-caption">Just for you, buddy ✨</p>
+    </section>
+
+    <section class="screen final-screen" id="final">
+      <div class="eyebrow">And now, the real surprise</div>
+      <div class="photo-frame">
+        <!-- Replace this placeholder with your friend's photo:
+             Put the image in this folder and change src to "friend.jpg". -->
+        <img src="friend-photo-placeholder.svg" alt="Your friend's photo placeholder" id="friendPhoto">
+        <span class="photo-label">YOUR FAVOURITE HUMAN</span>
+      </div>
+      <p class="reveal-message">Okay, jokes apart...</p>
+      <h2 class="final-heading">Some people make life<br><em>a little brighter.</em></h2>
+      <p class="quote-intro">And you, buddy, are one of those people. Here’s a little reminder of how much a genuine friendship can mean:</p>
+      <blockquote class="quote-card">
+        <span class="quote-mark">“</span>
+        <p id="friendshipQuote" aria-live="polite">YOUR FRIENDSHIP QUOTE GOES HERE</p>
+        <span class="quote-mark closing">”</span>
+      </blockquote>
+      <p class="signature">Stay awesome. Keep smiling. ❤️</p>
+      <button class="text-btn restart-btn" id="restart">Replay the little adventure ↺</button>
+    </section>
+  </main>
+  <div class="bottom-glow"></div>
+  <script src="script.js"></script>
+</body>
+</html>
