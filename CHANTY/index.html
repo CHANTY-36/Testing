@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#100b2c"><title>A Birthday Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="galaxy">
+  <div class="ambient-stars" aria-hidden="true"></div><div id="toast" role="status" aria-live="polite"></div>
+  <audio id="journeyAudio" src="assets/audio/journey.mp3" preload="auto" loop></audio>
+  <main id="app">
+    <section class="scene active" id="chapter-start">
+      <div class="start-card glass"><div class="eyebrow">A little universe made just for you</div><div class="orbit-mark">✦</div>
+        <h1>Some stories are<br><em>written in the stars.</em></h1><p class="lead">A little journey. A few surprises. And one very special person.</p>
+        <button class="primary" id="beginJourney">Begin the journey <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="scene" id="chapter-1">
+      <div class="chapter-head"><span class="eyebrow">CHAPTER 01 · CHOOSE YOUR UNIVERSE</span><h2>Which universe<br><em>will you enter?</em></h2><p>Choose one magical world. It will follow you through the entire journey.</p></div>
+      <div class="theme-options">
+        <button class="theme-orb ocean-orb" data-theme-choice="ocean"><span class="rope"></span><span class="orb"><b>〰</b></span><strong>Deep Ocean Fantasy</strong><small>A glowing world beneath the stars</small></button>
+        <button class="theme-orb galaxy-orb" data-theme-choice="galaxy"><span class="rope"></span><span class="orb"><b>✦</b></span><strong>Purple Galaxy</strong><small>A universe of wonder</small></button>
+      </div><p class="small-note" id="themeSelected">Tap a hanging universe to choose it.</p>
+    </section>
+
+    <section class="scene" id="chapter-2">
+      <span class="eyebrow">CHAPTER 02 · A LITTLE CHALLENGE</span><h2>Put the stars<br><em>in the right order.</em></h2><p class="sub">Drag each letter into the empty boxes to reveal the name.</p>
+      <div class="name-targets" id="nameTargets"></div><div class="letter-bank scattered-bank" id="letterBank"></div>
+      <button class="secondary" id="nameHint">Need a hint?</button><p class="feedback" id="nameFeedback" aria-live="polite"></p>
+      <button class="primary hidden" id="nameContinue">Continue the journey →</button>
+    </section>
+
+    <section class="scene" id="chapter-3">
+      <span class="eyebrow">CHAPTER 03 · A LITTLE PUZZLE</span><h2>Are you interested in<br><em>playing a little puzzle game?</em></h2>
+      <div class="choice-row"><button class="primary" id="puzzleYes">YES! 🧩</button><button class="secondary" id="puzzleNo">NO, SKIP</button></div>
+      <div class="puzzle-area hidden" id="puzzleArea"><p class="sub">Drag the nine scattered pieces into their matching empty spaces.</p><div class="puzzle-board" id="puzzleBoard"></div><div class="puzzle-pieces" id="puzzlePieces"></div><p class="feedback" id="puzzleFeedback"></p></div>
+    </section>
+
+    <section class="scene" id="chapter-4">
+      <span class="eyebrow">CHAPTER 04 · FIVE MAGICAL ELEMENTS</span><h2>Gather a little<br><em>bit of magic.</em></h2><p class="sub">Tap each magical element to reveal its message.</p>
+      <div class="single-ingredient" id="singleIngredient"><button class="ingredient" id="currentIngredient"><span>❤️</span><b>Love</b></button><div class="quote-box" id="ingredientQuote">Life becomes beautiful when surrounded by love.</div></div>
+      <div class="blackhole-orbit hidden" id="ingredientOrbit"><div class="blackhole"></div><span>❤️</span><span>😂</span><span>🌟</span><span>🎁</span><span>✨</span></div><div class="magic-box-wrap hidden" id="magicBoxWrap"><p class="magic-intro">Five little elements. One extraordinary surprise.</p><button class="magic-box" id="magicBox" aria-label="Tap to open the magic box"><span class="box-lid"></span><span class="box-body">🎁</span><span class="box-spark">✧</span></button><p class="sub">Tap the box to unlock the next chapter!</p></div>
+    </section>
+
+    <section class="scene" id="chapter-5">
+      <span class="eyebrow">CHAPTER 05 · MEMORY JOURNEY</span>
+      <div class="memory-stage" id="memoryStage"><div class="memory-counter" id="memoryCounter">MEMORY 01 / 08</div><div class="memory-photo-frame"><img id="memoryPhoto" alt="Memory photograph"><div class="photo-placeholder" id="memoryPlaceholder">Your photo will appear here</div></div><p class="memory-caption" id="memoryCaption">A little moment worth keeping.</p><div class="memory-controls"><button class="secondary" id="memoryPrev">← Previous</button><button class="primary" id="memoryNext">Next memory →</button></div></div>
+      <p class="small-note">Add your 8 photographs to <code>assets/photos/memory-1.jpg</code> through <code>memory-8.jpg</code>.</p>
+    </section>
+
+    <section class="scene" id="chapter-6">
+      <span class="eyebrow">CHAPTER 06 · THE MYSTERY CHALLENGE</span><h2>Five mysteries.<br><em>Can you solve them?</em></h2><p class="sub">Solve each clue to earn the golden key.</p>
+      <div class="mystery-card glass"><div class="quiz-progress"><span id="quizProgress"></span></div><div class="quiz-count" id="quizCount">QUESTION 1 / 5</div><div class="quiz-icon" id="quizIcon">⭐</div><h3 id="quizQuestion">I shine in the sky, but I am not the sun. What am I?</h3><div id="quizOptions" class="quiz-options"></div><button class="secondary" id="quizHint">Show me a hint</button><p class="feedback" id="quizFeedback" aria-live="polite"></p></div>
+    </section>
+
+    <section class="scene" id="chapter-7">
+      <div id="countdownStage" class="countdown-stage"><span class="eyebrow">CHAPTER 07 · A ROYAL ANNOUNCEMENT</span><p class="sub">A special message is about to be presented…</p><div class="count-number" id="countNumber">5</div><div class="count-word" id="countWord">FIVE</div></div>
+      <div class="royal-reveal hidden" id="royalReveal"><div class="royal-guard guard-left">⚔️<small>ROYAL GUARD</small></div><div class="royal-guard guard-right">⚔️<small>ROYAL GUARD</small></div><div class="palace-doors" id="palaceDoors"><div class="door door-left"></div><div class="door door-right"></div></div><div class="royal-scroll"><div class="scroll-seal">✦</div><span class="eyebrow">A MESSAGE OF GREAT IMPORTANCE</span><h2>For <em id="royalName">Chanty</em></h2><div class="royal-message" id="royalMessage"></div><button class="primary hidden" id="royalContinue">Enter the final surprise →</button></div></div>
+    </section>
+
+    <section class="scene" id="chapter-8">
+      <div class="final-invitation" id="finalInvitation"><span class="eyebrow">THE LAST DOOR</span><h2>Are you excited to see<br><em>the final chapter?</em></h2><p class="sub">One last little surprise is waiting for you.</p><div class="choice-row"><button class="primary" id="finalYes">YES! 🎉</button><button class="secondary" id="finalNotYet">NOT YET</button></div></div>
+      <div class="grand-finale hidden" id="grandFinale"><canvas id="fireworksCanvas"></canvas><div class="final-title"><span class="eyebrow">THE UNIVERSE CELEBRATES YOU</span><h1>HAPPY BIRTHDAY<br><em id="finalBirthdayName">Chanty</em> ❤️</h1></div><div class="photo-triptych"><div class="final-photo side left"><img id="finalPhotoLeft" alt="Birthday memory left"><span>✦</span></div><div class="final-photo center"><img id="finalPhotoCenter" alt="Main birthday photograph"><span class="photo-placeholder">YOUR MAIN PHOTO</span></div><div class="final-photo side right"><img id="finalPhotoRight" alt="Birthday memory right"><span>✧</span></div></div><p class="final-wish">May your world always be as beautiful as the dreams you carry. ✨</p><button class="secondary replay-button" id="replayJourney">↻ Return to the beginning</button></div>
+    </section>
+  </main>
+  <div class="progress-dots" id="progressDots" aria-label="Journey progress"></div>
+  <script src="script.js"></script>
+</body></html>
