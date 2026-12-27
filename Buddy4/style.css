@@ -1252,8 +1252,9 @@ p { line-height: 1.4; margin: 0; }
   .rope { height: 42px; }
   .orb { width: 82px; font-size: 2rem; }
   .scattered-bank { min-height: 96px; max-height: 30dvh; }
-  .puzzle-layout { flex-direction: column; gap: 10px; max-height: none; }
-  .puzzle-board, .puzzle-pieces { height: min(29dvh, 195px); }
+.puzzle-layout { flex-direction: column; gap: 10px; max-height: none; }
+  .puzzle-board { width: min(74vw, 44dvh, 300px); height: auto; aspect-ratio: 1; }
+  .puzzle-pieces { width: min(44vw, 150px); height: auto; aspect-ratio: 1; }
   .memory-photo-frame { height: min(30dvh, 210px); }
   .quiz-options { grid-template-columns: 1fr; gap: 6px; }
   .royal-guard { font-size: 1.5rem; top: 4%; }
