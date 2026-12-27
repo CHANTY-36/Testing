@@ -447,53 +447,104 @@ p { line-height: 1.4; margin: 0; }
   min-height: 0;
 }
 
+.puzzle-skip-note {
+  margin: 12px auto 0;
+  padding: 14px 20px;
+  max-width: 440px;
+  border-radius: 14px;
+  background: linear-gradient(155deg, #fff5d6, #f2d59b);
+  color: #3a210f;
+  border: 2px solid rgba(121, 81, 38, 0.55);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+  font-family: var(--font-head);
+  font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+  transform-origin: top center;
+  animation: noteUnfold 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.puzzle-skip-note .note-pin {
+  display: inline-block;
+  font-size: 0.9rem;
+  color: #8b3c28;
+  margin-bottom: 4px;
+}
+
+@keyframes noteUnfold {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) rotate(-4deg) scale(0.88);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(2px) rotate(1.5deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(-1deg) scale(1);
+  }
+}
+
 .puzzle-layout {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(14px, 3vw, 36px);
+  gap: clamp(12px, 2.4vw, 24px);
   width: 100%;
-  max-height: 75%;
+  max-height: 78%;
 }
 
 .puzzle-board {
-  height: min(36svh, 250px);
+  width: min(56dvh, 360px, 84vw);
   aspect-ratio: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
+  gap: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--accent2);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
   flex-shrink: 0;
+}
+
+.puzzle-board.complete {
+  border-color: #ffe89e;
+  box-shadow: 0 0 28px rgba(255, 224, 130, 0.65);
 }
 
 .puzzle-cell {
   background-color: rgba(255, 255, 255, 0.08);
   background-repeat: no-repeat;
-  border: 1.5px dashed var(--accent);
-  border-radius: 7px;
+  border: 1px dashed rgba(255, 195, 224, 0.55);
+  border-radius: 0;
   overflow: hidden;
   position: relative;
 }
 
 .puzzle-cell.solved {
-  border: 1.5px solid var(--accent2);
-  box-shadow: 0 0 12px rgba(255, 217, 125, 0.45);
+  border: 0;
+  box-shadow: none;
 }
 
 .puzzle-pieces {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  height: min(36svh, 250px);
+  gap: 4px;
+  width: min(22dvh, 138px, 38vw);
   aspect-ratio: 1;
   align-content: center;
   justify-items: center;
+  flex-shrink: 0;
+}
+
+.puzzle-pieces.done {
+  display: none;
 }
 
 .puzzle-piece {
   width: 100%;
   aspect-ratio: 1;
-  border: 1.5px solid var(--line);
-  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
   background-repeat: no-repeat;
   touch-action: none;
   cursor: grab;
@@ -503,13 +554,14 @@ p { line-height: 1.4; margin: 0; }
 .puzzle-piece.dragging {
   position: fixed;
   z-index: 9999;
-  width: 74px;
-  height: 74px;
+  width: 54px;
+  height: 54px;
   cursor: grabbing;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
 }
 
 .puzzle-piece.used { visibility: hidden; pointer-events: none; }
+  
 
 /* CHAPTER 04 — Emojis Orbit Black Hole & Center Gift Box (2-Tap Open) */
 .single-ingredient {
