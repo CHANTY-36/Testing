@@ -398,11 +398,16 @@ $("#nameContinue").addEventListener("click", () => goTo(3));
 // CHAPTER 03 — Puzzle with preloaded reference image & drag-follow pieces
 $("#puzzleYes").addEventListener("click", () => {
   $("#puzzleChoiceRow").classList.add("hidden");
+  $("#puzzleSkipNote").classList.add("hidden");
   $("#puzzleArea").classList.remove("hidden");
   loadPuzzle(CONFIG.puzzlePhoto);
 });
 $("#puzzleNo").addEventListener("click", () => {
-  goTo(4);
+  $("#puzzleChoiceRow").classList.add("hidden");
+  const note = $("#puzzleSkipNote");
+  note.classList.remove("hidden");
+  void note.offsetWidth;
+  setTimeout(() => goTo(4), 1900);
 });
 
 function loadPuzzle(src) {
@@ -416,6 +421,8 @@ function renderPuzzle() {
   const board = $("#puzzleBoard"), bank = $("#puzzlePieces");
   board.innerHTML = "";
   bank.innerHTML = "";
+  board.classList.remove("complete");
+  bank.classList.remove("done");
 
   for (let i = 0; i < 9; i++) {
     const cell = document.createElement("div");
@@ -438,8 +445,9 @@ function renderPuzzle() {
       if (tile.classList.contains("used")) return;
       e.preventDefault();
       dragging = true;
-      offsetX = 37;
-      offsetY = 37;
+      const rect = tile.getBoundingClientRect();
+      offsetX = rect.width / 2;
+      offsetY = rect.height / 2;
       tile.setPointerCapture(e.pointerId);
       tile.classList.add("dragging");
       tile.style.left = `${e.clientX - offsetX}px`;
@@ -489,10 +497,11 @@ function placePuzzle(tile, cell) {
   playTone(760, 0.1);
 
   if ($$(".puzzle-cell.solved").length === 9) {
+    $("#puzzleBoard").classList.add("complete");
+    $("#puzzlePieces").classList.add("done");
     $("#puzzleFeedback").textContent = "A beautiful picture, made complete one piece at a time. ❤️";
     celebrate();
-    centralFirework();
-    setTimeout(() => goTo(4), 1700);
+    setTimeout(() => goTo(4), 2100);
   }
 }
 
