@@ -13,16 +13,19 @@
 * { box-sizing: border-box; }
 html, body {
   margin: 0;
-  min-height: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
   font-family: var(--font-body);
   color: var(--ink);
 }
 
 body {
-  min-height: 100vh;
+  height: 100dvh;
   background: radial-gradient(circle at 20% 20%, #7d2659 0%, #3a1238 42%, #190921 100%);
   background-attachment: fixed;
-  overflow-x: hidden;
+  overflow: hidden;
   transition: background 0.6s ease, color 0.4s ease;
 }
 
@@ -87,24 +90,29 @@ button:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
 .hidden { display: none !important; }
 
 #app {
-  min-height: 100svh;
+  height: 100dvh;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 10px 52px;
+  padding: env(safe-area-inset-top, 8px) 10px calc(env(safe-area-inset-bottom, 8px) + 46px);
+  overflow: hidden;
 }
 
 /* Base Scene + Zoom-in animation between chapters */
 .scene {
   display: none;
   width: min(100%, 1160px);
-  margin: auto;
-  padding: 18px 18px 24px;
+  height: 100%;
+  max-height: 100%;
+  margin: 0 auto;
+  padding: 8px 10px;
   text-align: center;
   align-items: center;
   justify-content: center;
   flex-direction: column;
   position: relative;
+  overflow: hidden;
 }
 
 .scene.active {
@@ -117,15 +125,6 @@ button:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
   to   { opacity: 1; transform: scale(1);    filter: blur(0); }
 }
 
-/* 16:6 Aspect Ratio Optimization (All chapters except Chapter 07) */
-.scene.ratio-16-6 {
-  aspect-ratio: 16 / 6;
-  width: min(98vw, 1360px);
-  max-height: calc(100svh - 62px);
-  overflow: hidden;
-  padding: 12px 18px 14px;
-  border-radius: 24px;
-}
 
 /* Compact, crisp typography across chapters for more content space */
 h1, h2, h3 {
@@ -844,11 +843,11 @@ p { line-height: 1.4; margin: 0; }
 .quiz-option.correct { background: rgba(26, 157, 116, 0.45); border-color: #71e7b5; }
 .quiz-option.wrong { background: rgba(179, 59, 85, 0.45); border-color: #ff8ca3; }
 
-/* CHAPTER 07 — Full layout (NOT 16:6), animated doors, button below card */
+/* CHAPTER 07 — Full screen fit; only the message box scrolls */
 #chapter-7 {
-  min-height: 92svh;
-  aspect-ratio: auto;
-  overflow: visible;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
 }
 
 .countdown-stage { margin: auto; }
@@ -868,11 +867,12 @@ p { line-height: 1.4; margin: 0; }
 .royal-reveal {
   position: relative;
   width: 100%;
-  min-height: 78svh;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 28px 0 36px;
+  padding: 6px 0;
+  overflow: hidden;
 }
 
 .royal-guard {
@@ -928,15 +928,18 @@ p { line-height: 1.4; margin: 0; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
-  width: min(680px, 90%);
+  gap: 12px;
+  width: min(680px, 94%);
+  max-height: 100%;
 }
 
 .royal-scroll {
   width: 100%;
-  max-height: 64svh;
-  overflow-y: auto;
-  padding: 26px 24px;
+  max-height: 74dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 16px 18px;
   background: linear-gradient(135deg, #f7e9c4, #cfa86b);
   color: #3a210f;
   border: 7px double #795126;
@@ -946,16 +949,21 @@ p { line-height: 1.4; margin: 0; }
   animation: scrollReveal 1.1s 0.9s forwards;
 }
 
-.scroll-seal { font-size: 1.8rem; color: #7b241b; }
+.scroll-seal { font-size: 1.4rem; color: #7b241b; }
 .royal-scroll .eyebrow { color: #70471e; }
 .royal-scroll h2 em { color: #8b3c28; }
 .royal-message {
   text-align: left;
   white-space: pre-line;
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
-  line-height: 1.6;
-  min-height: 200px;
+  font-size: clamp(1rem, 2.4vw, 1.28rem);
+  line-height: 1.55;
+  flex: 1;
+  min-height: 120px;
+  max-height: 50dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 4px;
 }
 
 .royal-next-btn {
@@ -1103,12 +1111,27 @@ p { line-height: 1.4; margin: 0; }
 }
 
 @media (max-width: 720px) {
-  .scene.ratio-16-6 {
-    aspect-ratio: auto;
-    max-height: none;
-    min-height: 82svh;
+  #app {
+    padding: env(safe-area-inset-top, 6px) 8px calc(env(safe-area-inset-bottom, 6px) + 42px);
   }
-  .puzzle-layout { flex-direction: column; }
-  .puzzle-board, .puzzle-pieces { height: 220px; }
-  .quiz-options { grid-template-columns: 1fr; }
+  .scene {
+    padding: 4px 6px;
+    height: 100%;
+    max-height: 100%;
+    overflow: hidden;
+  }
+  h1 { font-size: clamp(1.4rem, 6vw, 2rem); }
+  h2 { font-size: clamp(1.1rem, 4.8vw, 1.55rem); }
+  .theme-options { gap: 22px; }
+  .rope { height: 42px; }
+  .orb { width: 82px; font-size: 2rem; }
+  .scattered-bank { min-height: 96px; max-height: 30dvh; }
+  .puzzle-layout { flex-direction: column; gap: 10px; max-height: none; }
+  .puzzle-board, .puzzle-pieces { height: min(29dvh, 195px); }
+  .memory-photo-frame { height: min(30dvh, 210px); }
+  .quiz-options { grid-template-columns: 1fr; gap: 6px; }
+  .royal-guard { font-size: 1.5rem; top: 4%; }
+  .royal-scroll { max-height: 70dvh; padding: 12px 14px; }
+  .royal-message { max-height: 44dvh; }
+  .photo-triptych { height: min(26dvh, 180px); }
 }
