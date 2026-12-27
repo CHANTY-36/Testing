@@ -143,12 +143,7 @@ function centralFirework() {
   setTimeout(() => burst.remove(), 1200);
 }
 
-const toast = message => {
-  const el = $("#toast");
-  el.textContent = message;
-  el.classList.add("show");
-  setTimeout(() => el.classList.remove("show"), 1900);
-};
+
 
 function updateNameTokens() {
   $("#royalName").textContent = displayName("name2");
@@ -198,7 +193,7 @@ $("#beginJourney").addEventListener("click", () => {
   const a = $("#journeyAudio");
   if (a) {
     a.volume = 0.55;
-    a.play().catch(() => toast("Tap once more if your browser blocks background audio."));
+    a.play().catch(() => {});
   }
   goTo(1);
 });
@@ -348,8 +343,7 @@ $("#puzzleYes").addEventListener("click", () => {
   loadPuzzle(CONFIG.puzzlePhoto);
 });
 $("#puzzleNo").addEventListener("click", () => {
-  toast("Not in a gaming mood? No problem! Let's discover what's next. 😉");
-  setTimeout(() => goTo(4), 900);
+  goTo(4);
 });
 
 function loadPuzzle(src) {
@@ -654,8 +648,7 @@ $("#finalYes").addEventListener("click", () => {
   startFireworks();
 });
 $("#finalNotYet").addEventListener("click", () => {
-  toast("No problem! Let's return to the beginning. 💫");
-  setTimeout(() => goTo(0), 750);
+  goTo(0);
 });
 $("#replayJourney").addEventListener("click", () => {
   royalStarted = false;
