@@ -33,8 +33,8 @@ const REFERENCE_PUZZLE_IMAGE = "data:image/svg+xml;charset=utf-8," + encodeURICo
 `);
 
 const CONFIG = {
-  name1: "Vinnny",
-  name2: "Vishnu",
+  name1: "Chanty",
+  name2: "Buddy",
   startingNameForScramble: "name2",
   puzzlePhoto: REFERENCE_PUZZLE_IMAGE, // replace with "assets/photos/puzzle.jpg" when ready
   audioFile: "assets/audio/journey.mp3",
