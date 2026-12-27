@@ -108,39 +108,75 @@ function playTone(freq = 660, duration = 0.12, type = "sine") {
     o.onended = () => c.close();
   } catch (e) {}
 }
-
-function celebrate() {
+function triggerFirecrackerBlast(originX = window.innerWidth / 2, originY = window.innerHeight / 2) {
   const layer = document.createElement("div");
-  layer.className = "confetti-layer";
-  document.body.append(layer);
-  for (let i = 0; i < 58; i++) {
-    const bit = document.createElement("i");
-    bit.style.left = Math.random() * 100 + "%";
-    bit.style.animationDelay = Math.random() * 0.6 + "s";
-    bit.style.setProperty("--drift", (Math.random() * 160 - 80) + "px");
-    bit.style.background = `hsl(${Math.random() * 360} 95% 72%)`;
-    layer.append(bit);
+  layer.className = "pyro-layer";
+
+  const flash = document.createElement("div");
+  flash.className = "pyro-flash";
+  flash.style.left = `${originX}px`;
+  flash.style.top = `${originY}px`;
+  layer.append(flash);
+
+  const wave = document.createElement("div");
+  wave.className = "pyro-shockwave";
+  wave.style.left = `${originX}px`;
+  wave.style.top = `${originY}px`;
+  layer.append(wave);
+
+  const palettes = [
+    { core: "#fff7cc", tail: "#ff6b00" },
+    { core: "#ffe699", tail: "#ff2a55" },
+    { core: "#fff0b3", tail: "#ffb703" },
+    { core: "#e0f7ff", tail: "#00b4d8" }
+  ];
+
+  const streakCount = 48;
+  for (let i = 0; i < streakCount; i++) {
+    const spark = document.createElement("i");
+    spark.className = "pyro-spark";
+    const pal = palettes[i % palettes.length];
+    const angleDeg = (360 / streakCount) * i + (Math.random() * 10 - 5);
+    const dist = 120 + Math.random() * 185;
+    const dur = (0.85 + Math.random() * 0.55).toFixed(2) + "s";
+    spark.style.left = `${originX}px`;
+    spark.style.top = `${originY}px`;
+    spark.style.setProperty("--rot", `${angleDeg}deg`);
+    spark.style.setProperty("--dist", `${dist}px`);
+    spark.style.setProperty("--drift", `${(Math.random() * 36 - 18).toFixed(1)}px`);
+    spark.style.setProperty("--dur", dur);
+    spark.style.setProperty("--core", pal.core);
+    spark.style.setProperty("--tail", pal.tail);
+    layer.append(spark);
   }
-  setTimeout(() => layer.remove(), 2800);
+
+  for (let j = 0; j < 26; j++) {
+    const ember = document.createElement("i");
+    ember.className = "pyro-ember";
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 55 + Math.random() * 145;
+    ember.style.left = `${originX}px`;
+    ember.style.top = `${originY}px`;
+    ember.style.setProperty("--ex", `${Math.cos(angle) * speed}px`);
+    ember.style.setProperty("--ey", `${Math.sin(angle) * speed + 70}px`);
+    ember.style.setProperty("--dur", `${(0.95 + Math.random() * 0.65).toFixed(2)}s`);
+    layer.append(ember);
+  }
+
+  document.body.append(layer);
+  playTone(140, 0.26, "sawtooth");
+  setTimeout(() => playTone(620, 0.16, "triangle"), 70);
+  setTimeout(() => layer.remove(), 1800);
 }
 
-// Center-screen Firecracker Burst
+function celebrate() {
+  triggerFirecrackerBlast(window.innerWidth * 0.5, window.innerHeight * 0.42);
+  setTimeout(() => triggerFirecrackerBlast(window.innerWidth * 0.28, window.innerHeight * 0.34), 220);
+  setTimeout(() => triggerFirecrackerBlast(window.innerWidth * 0.72, window.innerHeight * 0.36), 360);
+}
+
 function centralFirework() {
-  const burst = document.createElement("div");
-  burst.className = "central-burst";
-  const count = 32;
-  for (let i = 0; i < count; i++) {
-    const spark = document.createElement("i");
-    const angle = (Math.PI * 2 * i) / count;
-    const dist = 75 + Math.random() * 135;
-    spark.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
-    spark.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
-    spark.style.setProperty("--c", `hsl(${Math.random() * 360} 100% 68%)`);
-    burst.append(spark);
-  }
-  document.body.append(burst);
-  playTone(520, 0.2, "triangle");
-  setTimeout(() => burst.remove(), 1200);
+  triggerFirecrackerBlast(window.innerWidth * 0.5, window.innerHeight * 0.45);
 }
 
 
@@ -248,8 +284,8 @@ function setupNameGame() {
       e.preventDefault();
       dragging = true;
       const rect = tile.getBoundingClientRect();
-      offsetX = e.clientX - rect.left;
-      offsetY = e.clientY - rect.top;
+      offsetX = rect.width / 2;
+      offsetY = rect.height / 2;
       tile.setPointerCapture(e.pointerId);
       tile.classList.add("dragging");
       tile.style.left = `${e.clientX - offsetX}px`;
