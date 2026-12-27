@@ -108,7 +108,7 @@ function playTone(freq = 660, duration = 0.12, type = "sine") {
     o.onended = () => c.close();
   } catch (e) {}
 }
-function triggerFirecrackerBlast(originX = window.innerWidth / 2, originY = window.innerHeight / 2) {
+
 function launchRocketFirework(burstX = window.innerWidth * 0.5, burstY = window.innerHeight * 0.22) {
   const layer = document.createElement("div");
   layer.className = "pyro-layer";
