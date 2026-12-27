@@ -109,77 +109,100 @@ function playTone(freq = 660, duration = 0.12, type = "sine") {
   } catch (e) {}
 }
 function triggerFirecrackerBlast(originX = window.innerWidth / 2, originY = window.innerHeight / 2) {
+function launchRocketFirework(burstX = window.innerWidth * 0.5, burstY = window.innerHeight * 0.22) {
   const layer = document.createElement("div");
   layer.className = "pyro-layer";
 
-  const flash = document.createElement("div");
-  flash.className = "pyro-flash";
-  flash.style.left = `${originX}px`;
-  flash.style.top = `${originY}px`;
-  layer.append(flash);
+  const startY = window.innerHeight + 24;
+  const riseDist = burstY - startY;
+  const riseMs = 680;
 
-  const wave = document.createElement("div");
-  wave.className = "pyro-shockwave";
-  wave.style.left = `${originX}px`;
-  wave.style.top = `${originY}px`;
-  layer.append(wave);
-
-  const palettes = [
-    { core: "#fff7cc", tail: "#ff6b00" },
-    { core: "#ffe699", tail: "#ff2a55" },
-    { core: "#fff0b3", tail: "#ffb703" },
-    { core: "#e0f7ff", tail: "#00b4d8" }
-  ];
-
-  const streakCount = 48;
-  for (let i = 0; i < streakCount; i++) {
-    const spark = document.createElement("i");
-    spark.className = "pyro-spark";
-    const pal = palettes[i % palettes.length];
-    const angleDeg = (360 / streakCount) * i + (Math.random() * 10 - 5);
-    const dist = 120 + Math.random() * 185;
-    const dur = (0.85 + Math.random() * 0.55).toFixed(2) + "s";
-    spark.style.left = `${originX}px`;
-    spark.style.top = `${originY}px`;
-    spark.style.setProperty("--rot", `${angleDeg}deg`);
-    spark.style.setProperty("--dist", `${dist}px`);
-    spark.style.setProperty("--drift", `${(Math.random() * 36 - 18).toFixed(1)}px`);
-    spark.style.setProperty("--dur", dur);
-    spark.style.setProperty("--core", pal.core);
-    spark.style.setProperty("--tail", pal.tail);
-    layer.append(spark);
-  }
-
-  for (let j = 0; j < 26; j++) {
-    const ember = document.createElement("i");
-    ember.className = "pyro-ember";
-    const angle = Math.random() * Math.PI * 2;
-    const speed = 55 + Math.random() * 145;
-    ember.style.left = `${originX}px`;
-    ember.style.top = `${originY}px`;
-    ember.style.setProperty("--ex", `${Math.cos(angle) * speed}px`);
-    ember.style.setProperty("--ey", `${Math.sin(angle) * speed + 70}px`);
-    ember.style.setProperty("--dur", `${(0.95 + Math.random() * 0.65).toFixed(2)}s`);
-    layer.append(ember);
-  }
-
+  const rocket = document.createElement("i");
+  rocket.className = "rocket-trail";
+  rocket.style.left = `${burstX}px`;
+  rocket.style.top = `${startY}px`;
+  rocket.style.setProperty("--rise-dist", `${riseDist}px`);
+  rocket.style.setProperty("--rise-dur", `${riseMs}ms`);
+  layer.append(rocket);
   document.body.append(layer);
-  playTone(140, 0.26, "sawtooth");
-  setTimeout(() => playTone(620, 0.16, "triangle"), 70);
-  setTimeout(() => layer.remove(), 1800);
+
+  setTimeout(() => {
+    rocket.remove();
+
+    const flash = document.createElement("div");
+    flash.className = "pyro-flash";
+    flash.style.left = `${burstX}px`;
+    flash.style.top = `${burstY}px`;
+    layer.append(flash);
+
+    const wave = document.createElement("div");
+    wave.className = "pyro-shockwave";
+    wave.style.left = `${burstX}px`;
+    wave.style.top = `${burstY}px`;
+    layer.append(wave);
+
+    const palettes = [
+      { core: "#fff7cc", tail: "#ff6b00" },
+      { core: "#ffe699", tail: "#ff2a55" },
+      { core: "#fff0b3", tail: "#ffb703" },
+      { core: "#e0f7ff", tail: "#00b4d8" }
+    ];
+
+    const streakCount = 44;
+    for (let i = 0; i < streakCount; i++) {
+      const spark = document.createElement("i");
+      spark.className = "pyro-spark";
+      const pal = palettes[i % palettes.length];
+      const angleDeg = (360 / streakCount) * i + (Math.random() * 10 - 5);
+      const dist = 100 + Math.random() * 150;
+      const dur = (0.85 + Math.random() * 0.45).toFixed(2) + "s";
+      spark.style.left = `${burstX}px`;
+      spark.style.top = `${burstY}px`;
+      spark.style.setProperty("--rot", `${angleDeg}deg`);
+      spark.style.setProperty("--dist", `${dist}px`);
+      spark.style.setProperty("--drift", `${(Math.random() * 32 - 16).toFixed(1)}px`);
+      spark.style.setProperty("--dur", dur);
+      spark.style.setProperty("--core", pal.core);
+      spark.style.setProperty("--tail", pal.tail);
+      layer.append(spark);
+    }
+
+    for (let j = 0; j < 22; j++) {
+      const ember = document.createElement("i");
+      ember.className = "pyro-ember";
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 45 + Math.random() * 120;
+      ember.style.left = `${burstX}px`;
+      ember.style.top = `${burstY}px`;
+      ember.style.setProperty("--ex", `${Math.cos(angle) * speed}px`);
+      ember.style.setProperty("--ey", `${Math.sin(angle) * speed + 65}px`);
+      ember.style.setProperty("--dur", `${(0.9 + Math.random() * 0.55).toFixed(2)}s`);
+      layer.append(ember);
+    }
+
+    setTimeout(() => layer.remove(), 1650);
+  }, riseMs);
 }
 
 function celebrate() {
-  triggerFirecrackerBlast(window.innerWidth * 0.5, window.innerHeight * 0.42);
-  setTimeout(() => triggerFirecrackerBlast(window.innerWidth * 0.28, window.innerHeight * 0.34), 220);
-  setTimeout(() => triggerFirecrackerBlast(window.innerWidth * 0.72, window.innerHeight * 0.36), 360);
+  if (currentChapter !== 2 && currentChapter !== 3) return;
+  launchRocketFirework(window.innerWidth * 0.5, window.innerHeight * 0.2);
+  setTimeout(() => {
+    if (currentChapter === 2 || currentChapter === 3) {
+      launchRocketFirework(window.innerWidth * 0.26, window.innerHeight * 0.24);
+    }
+  }, 240);
+  setTimeout(() => {
+    if (currentChapter === 2 || currentChapter === 3) {
+      launchRocketFirework(window.innerWidth * 0.74, window.innerHeight * 0.22);
+    }
+  }, 420);
 }
 
 function centralFirework() {
-  triggerFirecrackerBlast(window.innerWidth * 0.5, window.innerHeight * 0.45);
+  if (currentChapter !== 2 && currentChapter !== 3) return;
+  launchRocketFirework(window.innerWidth * 0.5, window.innerHeight * 0.22);
 }
-
-
 
 function updateNameTokens() {
   $("#royalName").textContent = displayName("name2");
@@ -250,6 +273,7 @@ function setupNameGame() {
   const targets = $("#nameTargets"), bank = $("#letterBank");
   targets.innerHTML = "";
   bank.innerHTML = "";
+  bank.classList.remove("done");
 
   letters.forEach((_, i) => {
     const slot = document.createElement("div");
@@ -346,10 +370,9 @@ function placeLetter(tile, index) {
   playTone(740, 0.09);
 
   if (nameSlots.every(Boolean)) {
+    $("#letterBank").classList.add("done");
     $("#nameFeedback").textContent = "Happy Birthday! You unlocked the next chapter.";
-    playTone(880, 0.22);
     celebrate();
-    centralFirework();
     $("#nameContinue").classList.remove("hidden");
   }
   return true;
@@ -524,10 +547,9 @@ $("#magicBox").addEventListener("click", () => {
     void $("#magicBox").offsetWidth;
     $("#magicBox").classList.add("tap-once");
     $("#boxPrompt").innerHTML = "One more tap! <strong>Tap again to open!</strong>";
-  } else {
+} else {
     $("#magicBox").classList.add("open");
     $("#boxPrompt").textContent = `Here we go, ${displayName("name2")}! ✨`;
-    celebrate();
     setTimeout(() => goTo(5), 2200);
   }
 });
