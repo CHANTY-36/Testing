@@ -12,12 +12,12 @@
 </head>
 <body data-theme="rose">
   <div class="ambient-stars" aria-hidden="true"></div>
-  <div id="toast" role="status" aria-live="polite"></div>
+
   <audio id="journeyAudio" src="assets/audio/journey.mp3" preload="auto" loop></audio>
 
   <main id="app">
     <!-- START -->
-    <section class="scene active ratio-16-6" id="chapter-start">
+    <section class="scene active" id="chapter-start">
       <div class="start-card glass">
         <div class="eyebrow">A little universe made just for you</div>
         <div class="orbit-mark">✦</div>
@@ -28,7 +28,7 @@
     </section>
 
     <!-- CHAPTER 01 -->
-
+<section class="scene" id="chapter-1">
       <div class="chapter-head">
         <span class="eyebrow">CHAPTER 01 · CHOOSE YOUR UNIVERSE</span>
         <h2>Which universe <em>will you enter?</em></h2>
@@ -52,7 +52,7 @@
     </section>
 
     <!-- CHAPTER 02 -->
-    
+    <section class="scene" id="chapter-2">
       <span class="eyebrow">CHAPTER 02 · A LITTLE CHALLENGE</span>
       <h2>Put the stars <em>in the right order.</em></h2>
       <p class="sub">Drag each letter directly into its matching box to reveal the name.</p>
@@ -67,17 +67,18 @@
     </section>
 
     <!-- CHAPTER 03 -->
-    <div class="skip-note hidden" id="puzzleSkipNote">
-  <span class="note-icon">💌</span>
-  <p>Not in a gaming mood? No problem! Let's discover what's next.</p>
-</div>
-    
+      <section class="scene" id="chapter-3">
       <span class="eyebrow">CHAPTER 03 · A LITTLE PUZZLE</span>
       <h2>Are you interested in <em>playing a little puzzle game?</em></h2>
+        
       <div class="choice-row" id="puzzleChoiceRow">
         <button class="primary" id="puzzleYes">YES! 🧩</button>
         <button class="secondary" id="puzzleNo">NO, SKIP</button>
       </div>
+        <div class="skip-note hidden" id="puzzleSkipNote">
+  <span class="note-icon">💌</span>
+  <p>Not in a gaming mood? No problem! Let's discover what's next.</p>
+</div>
       <div class="puzzle-area hidden" id="puzzleArea">
         <p class="sub">Drag the nine scattered pieces into their matching empty spaces.</p>
         <div class="puzzle-layout">
@@ -89,7 +90,7 @@
     </section>
 
     <!-- CHAPTER 04 -->
-    
+    <section class="scene" id="chapter-4">
       <span class="eyebrow">CHAPTER 04 · FIVE MAGICAL ELEMENTS</span>
       <h2>Gather a little <em>bit of magic.</em></h2>
       <p class="sub">Tap each magical element to reveal its message.</p>
@@ -124,7 +125,7 @@
     </section>
 
     <!-- CHAPTER 05 -->
-    
+    <section class="scene" id="chapter-5">
       <span class="eyebrow">CHAPTER 05 · MEMORY JOURNEY</span>
       <div class="memory-stage" id="memoryStage">
         <div class="memory-counter" id="memoryCounter">MEMORY 01 / 08</div>
@@ -141,7 +142,7 @@
     </section>
 
     <!-- CHAPTER 06 -->
-    
+    <section class="scene" id="chapter-6">
       <span class="eyebrow">CHAPTER 06 · THE MYSTERY CHALLENGE</span>
       <h2>Five mysteries. <em>Can you solve them?</em></h2>
       <p class="sub">Solve each clue to earn the golden key.</p>
@@ -157,7 +158,7 @@
     </section>
 
     <!-- CHAPTER 07 (NOT restricted to 16:6 ratio) -->
-    
+    <section class="scene" id="chapter-7">
       <div id="countdownStage" class="countdown-stage">
         <span class="eyebrow">CHAPTER 07 · A ROYAL ANNOUNCEMENT</span>
         <p class="sub">A special message is about to be presented…</p>
@@ -184,7 +185,7 @@
     </section>
 
     <!-- CHAPTER 08 -->
-    
+    <section class="scene" id="chapter-8">
       <div class="final-invitation" id="finalInvitation">
         <span class="eyebrow">THE LAST DOOR</span>
         <h2>Are you excited to see <em>the final chapter?</em></h2>
