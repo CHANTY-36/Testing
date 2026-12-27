@@ -44,18 +44,27 @@ body[data-theme="rose"] {
     url("assets/themes/galaxy.jpg") center / cover no-repeat fixed;
 }
 
-body[data-theme="aurora"] {
-  --ink: #ecfeff;
-  --muted: #a5f3fc;
-  --accent: #2dd4bf;
-  --accent2: #99f6e4;
-  --panel: rgba(4, 26, 32, 0.72);
-  --line: rgba(45, 212, 191, 0.38);
-  --font-head: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Quicksand', 'Nunito', sans-serif;
-  background:
-    linear-gradient(180deg, rgba(2, 14, 18, 0.32), rgba(2, 14, 18, 0.55)),
-    url("assets/themes/aurora-teal.jpg") center / cover no-repeat fixed;
+body[data-theme="rose"] {
+  --ink: #f8f6ff;
+  --muted: #d8cfff;
+  --accent: #a855f7;
+  --accent2: #38bdf8;
+  --panel: rgba(11, 8, 32, 0.72);
+  --line: rgba(168, 85, 247, 0.45);
+  --font-head: 'Cinzel', Georgia, serif;
+  --font-body: 'Space Grotesk', 'Nunito', sans-serif;
+  background-color: #050214;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #ffffff, transparent),
+    radial-gradient(1.2px 1.2px at 28% 72%, #e0f2fe, transparent),
+    radial-gradient(1.8px 1.8px at 64% 24%, #f5d0fe, transparent),
+    radial-gradient(1.2px 1.2px at 82% 62%, #ffffff, transparent),
+    radial-gradient(1px 1px at 46% 44%, #bae6fd, transparent),
+    radial-gradient(ellipse 65% 45% at 22% 28%, rgba(124, 58, 237, 0.48), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 78% 68%, rgba(14, 165, 233, 0.42), transparent 68%),
+    conic-gradient(from 210deg at 52% 48%, rgba(56, 189, 248, 0.12), rgba(168, 85, 247, 0.22), rgba(15, 23, 42, 0.05), rgba(56, 189, 248, 0.12)),
+    linear-gradient(155deg, #04010f 0%, #130933 48%, #071936 100%);
+  background-size: 220px 220px, 260px 260px, 180px 180px, 240px 240px, 150px 150px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
 }
 
 body::before {
@@ -279,9 +288,8 @@ p { line-height: 1.4; margin: 0; }
 
 .rose-orb .orb {
   background:
-    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.28), transparent 45%),
-    url("assets/themes/galaxy.jpg") center / cover no-repeat;
-  box-shadow: inset -10px -10px 22px rgba(0,0,0,0.5), 0 0 34px rgba(192, 132, 252, 0.8);
+    radial-gradient(circle at 30% 25%, #f5d0fe, #7c3aed 44%, #0c4a6e 76%, #050214 100%);
+  box-shadow: inset -8px -8px 18px rgba(0, 0, 0, 0.55), 0 0 34px rgba(168, 85, 247, 0.85);
 }
 
 .aurora-orb .orb {
