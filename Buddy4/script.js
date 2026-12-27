@@ -164,8 +164,7 @@ function goTo(index) {
   void scene.offsetWidth;
   scene.classList.add("active");
   $$("#progressDots button").forEach((b, i) => b.classList.toggle("active", i === index));
-  window.scrollTo({ top: 0, behavior: "smooth" });
-
+  
   if (index === 2) setupNameGame();
   if (index === 4) {
     ingredientIndex = 0;
