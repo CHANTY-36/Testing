@@ -313,32 +313,34 @@ p { line-height: 1.4; margin: 0; }
   font-family: var(--font-head);
   font-style: italic;
   font-weight: 700;
-  font-size: clamp(1rem, 2.2vw, 1.45rem);
+  font-size: clamp(1.9rem, 5.2vw, 3.2rem);
   color: var(--accent2);
-  text-shadow: 0 0 18px rgba(255, 217, 125, 0.55);
-  margin: 2px auto 6px;
-  letter-spacing: 0.04em;
+  text-shadow: 0 0 26px rgba(255, 217, 125, 0.8), 0 4px 18px rgba(0, 0, 0, 0.65);
+  margin: 4px auto 10px;
+  letter-spacing: 0.05em;
+  line-height: 1.05;
 }
 
 .name-targets {
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: clamp(8px, 1.6vw, 14px);
   flex-wrap: nowrap;
-  margin: 2px auto 8px;
-  min-height: 44px;
+  margin: 4px auto 12px;
+  min-height: 64px;
 }
 
 .letter-slot {
-  width: clamp(34px, 4.4vw, 48px);
-  height: clamp(34px, 4.4vw, 48px);
-  border-radius: 11px;
+  width: clamp(48px, 7.2vw, 76px);
+  height: clamp(54px, 8vw, 84px);
+  border-radius: 15px;
   display: grid;
   place-items: center;
-  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-size: clamp(1.65rem, 3.6vw, 2.6rem);
   font-weight: 800;
-  border: 1.5px dashed var(--accent);
-  background: rgba(255, 255, 255, 0.08);
+  border: 2.5px dashed var(--accent2);
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow: 0 0 22px rgba(255, 143, 196, 0.25), inset 0 0 14px rgba(255, 255, 255, 0.08);
   transition: transform 0.15s, border-color 0.15s, background 0.15s;
 }
 
@@ -369,23 +371,22 @@ p { line-height: 1.4; margin: 0; }
 
 .letter-tile {
   position: absolute;
-  width: clamp(34px, 4.2vw, 46px);
-  height: clamp(34px, 4.2vw, 46px);
-  border-radius: 11px;
-  border: 0;
+  width: clamp(26px, 3.2vw, 34px);
+  height: clamp(26px, 3.2vw, 34px);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
   display: grid;
   place-items: center;
-  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-size: clamp(0.82rem, 1.4vw, 1rem);
   font-weight: 800;
   background: linear-gradient(145deg, #fff, var(--accent));
   color: #240c25;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
   touch-action: none;
   user-select: none;
   cursor: grab;
   z-index: 5;
 }
-
 .letter-tile.dragging {
   cursor: grabbing;
   position: fixed;
@@ -1050,53 +1051,104 @@ p { line-height: 1.4; margin: 0; }
 
 
 
-/* Center Firecracker Burst & Confetti */
-.central-burst {
+/* Realistic Firecracker Blast (no colored paper confetti) */
+.pyro-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pyro-flash {
   position: fixed;
   left: 50%;
   top: 50%;
-  z-index: 150;
-  pointer-events: none;
-  width: 10px;
-  height: 10px;
-}
-
-.central-burst i {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 8px;
-  height: 8px;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
   border-radius: 50%;
-  background: var(--c);
-  box-shadow: 0 0 12px var(--c);
-  animation: sparkBlast 1.05s cubic-bezier(0.16, 0.85, 0.3, 1) forwards;
+  background: radial-gradient(circle, #ffffff 0%, #ffe699 35%, #ff7b00 68%, transparent 100%);
+  box-shadow: 0 0 60px 24px rgba(255, 210, 110, 0.85);
+  animation: pyroFlash 0.42s ease-out forwards;
 }
 
-@keyframes sparkBlast {
-  0%   { opacity: 1; transform: translate(0, 0) scale(1.2); }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.15); }
-}
-
-.confetti-layer {
+.pyro-shockwave {
   position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 100;
-  overflow: hidden;
-}
-.confetti-layer i {
-  position: absolute;
-  top: -20px;
-  width: 8px;
-  height: 13px;
-  border-radius: 2px;
-  animation: confettiFall 2.2s ease-in forwards;
-}
-@keyframes confettiFall {
-  to { transform: translate3d(var(--drift), 110vh, 0) rotate(760deg); opacity: 0.1; }
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 224, 150, 0.85);
+  box-shadow: 0 0 24px rgba(255, 165, 60, 0.65);
+  animation: pyroWave 0.72s cubic-bezier(0.12, 0.82, 0.25, 1) forwards;
 }
 
+.pyro-spark {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  margin: -8px 0 0 -1.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, var(--core, #ffd166) 45%, var(--tail, #ff5900) 100%);
+  box-shadow: 0 0 10px var(--core, #ffd166);
+  transform-origin: center center;
+  animation: pyroStreak var(--dur, 1.15s) cubic-bezier(0.14, 0.84, 0.28, 1) forwards;
+}
+
+.pyro-ember {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: #ffcf70;
+  box-shadow: 0 0 8px #ff8c24;
+  animation: pyroEmber var(--dur, 1.35s) ease-out forwards;
+}
+
+@keyframes pyroFlash {
+  0%   { opacity: 1; transform: scale(0.4); }
+  45%  { opacity: 0.95; transform: scale(7.5); }
+  100% { opacity: 0; transform: scale(12); }
+}
+
+@keyframes pyroWave {
+  0%   { opacity: 0.9; transform: scale(0.5); }
+  100% { opacity: 0; transform: scale(13); }
+}
+
+@keyframes pyroStreak {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--rot)) translateY(0) scaleY(0.6);
+  }
+  55% {
+    opacity: 1;
+    transform: rotate(var(--rot)) translateY(calc(-1 * var(--dist) * 0.78)) scaleY(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--rot)) translateY(calc(-1 * var(--dist))) translateX(var(--drift, 0px)) scaleY(0.25);
+  }
+}
+
+@keyframes pyroEmber {
+  0% {
+    opacity: 0.95;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--ex), var(--ey)) scale(0.1);
+  }
+}
 @media (max-width: 720px) {
   #app {
     padding: env(safe-area-inset-top, 6px) 8px calc(env(safe-area-inset-bottom, 6px) + 42px);
