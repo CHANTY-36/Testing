@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#100b2c">
   <title>A Birthday Journey</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,6 @@
 </head>
 <body data-theme="rose">
   <div class="ambient-stars" aria-hidden="true"></div>
-
   <audio id="journeyAudio" src="assets/audio/journey.mp3" preload="auto" loop></audio>
 
   <main id="app">
@@ -28,7 +27,7 @@
     </section>
 
     <!-- CHAPTER 01 -->
-<section class="scene" id="chapter-1">
+    <section class="scene" id="chapter-1">
       <div class="chapter-head">
         <span class="eyebrow">CHAPTER 01 · CHOOSE YOUR UNIVERSE</span>
         <h2>Which universe <em>will you enter?</em></h2>
@@ -53,32 +52,33 @@
 
     <!-- CHAPTER 02 -->
     <section class="scene" id="chapter-2">
-      <span class="eyebrow">CHAPTER 02 · A LITTLE CHALLENGE</span>
-      <h2>Put the stars <em>in the right order.</em></h2>
-      <p class="sub">Drag each letter directly into its matching box to reveal the name.</p>
-      <div class="hb-banner">Happy Birthday</div>
-      <div class="name-targets" id="nameTargets"></div>
+      <div class="ch2-top">
+        <span class="eyebrow">CHAPTER 02 · A LITTLE CHALLENGE</span>
+        <div class="hb-banner">Happy Birthday</div>
+        <div class="name-targets" id="nameTargets"></div>
+        <p class="feedback" id="nameFeedback" aria-live="polite"></p>
+      </div>
       <div class="letter-bank scattered-bank" id="letterBank"></div>
       <div class="chapter2-actions">
         <button class="secondary" id="nameHint">Need a hint?</button>
-        <p class="feedback" id="nameFeedback" aria-live="polite"></p>
         <button class="primary hidden" id="nameContinue">Continue the journey →</button>
       </div>
     </section>
 
     <!-- CHAPTER 03 -->
-      <section class="scene" id="chapter-3">
-      <span class="eyebrow">CHAPTER 03 · A LITTLE PUZZLE</span>
-      <h2>Are you interested in <em>playing a little puzzle game?</em></h2>
-        
+    <section class="scene" id="chapter-3">
+      <div class="ch3-head">
+        <span class="eyebrow">CHAPTER 03 · A LITTLE PUZZLE</span>
+        <h2>Are you interested in <em>playing a little puzzle game?</em></h2>
+      </div>
       <div class="choice-row" id="puzzleChoiceRow">
         <button class="primary" id="puzzleYes">YES! 🧩</button>
         <button class="secondary" id="puzzleNo">NO, SKIP</button>
       </div>
-        <div class="skip-note hidden" id="puzzleSkipNote">
-  <span class="note-icon">💌</span>
-  <p>Not in a gaming mood? No problem! Let's discover what's next.</p>
-</div>
+      <div class="skip-note hidden" id="puzzleSkipNote">
+        <span class="note-icon">💌</span>
+        <p>Not in a gaming mood? No problem! Let's discover what's next.</p>
+      </div>
       <div class="puzzle-area hidden" id="puzzleArea">
         <p class="sub">Drag the nine scattered pieces into their matching empty spaces.</p>
         <div class="puzzle-layout">
@@ -126,13 +126,15 @@
 
     <!-- CHAPTER 05 -->
     <section class="scene" id="chapter-5">
-      <span class="eyebrow">CHAPTER 05 · MEMORY JOURNEY</span>
-      <div class="memory-stage" id="memoryStage">
-        <div class="memory-counter" id="memoryCounter">MEMORY 01 / 08</div>
-        <div class="memory-photo-frame">
-          <img id="memoryPhoto" alt="Memory photograph">
-          <div class="photo-placeholder" id="memoryPlaceholder">Your photo will appear here</div>
-        </div>
+      <div class="ch5-top">
+        <span class="eyebrow">CHAPTER 05 · MEMORY JOURNEY</span>
+        <span class="memory-counter" id="memoryCounter">MEMORY 01 / 08</span>
+      </div>
+      <div class="memory-photo-frame">
+        <img id="memoryPhoto" alt="Memory photograph">
+        <div class="photo-placeholder" id="memoryPlaceholder">Your photo will appear here</div>
+      </div>
+      <div class="ch5-bottom">
         <p class="memory-caption" id="memoryCaption">A little moment worth keeping.</p>
         <div class="memory-controls">
           <button class="secondary" id="memoryPrev">← Previous</button>
@@ -157,7 +159,7 @@
       </div>
     </section>
 
-    <!-- CHAPTER 07 (NOT restricted to 16:6 ratio) -->
+    <!-- CHAPTER 07 (Only this chapter's message box scrolls vertically) -->
     <section class="scene" id="chapter-7">
       <div id="countdownStage" class="countdown-stage">
         <span class="eyebrow">CHAPTER 07 · A ROYAL ANNOUNCEMENT</span>
