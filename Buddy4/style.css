@@ -1048,20 +1048,7 @@ p { line-height: 1.4; margin: 0; }
   box-shadow: 0 0 10px var(--accent2);
 }
 
-#toast {
-  position: fixed;
-  top: 14px;
-  left: 50%;
-  transform: translate(-50%, -150%);
-  z-index: 99;
-  padding: 10px 16px;
-  font-size: 0.82rem;
-  border-radius: 20px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  transition: transform 0.3s;
-}
-#toast.show { transform: translate(-50%, 0); }
+
 
 /* Center Firecracker Burst & Confetti */
 .central-burst {
