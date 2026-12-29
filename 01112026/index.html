@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff1f5" />
+  <title>A Little Surprise for Chanty 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Home"><span class="brand-mark">✦</span> a tiny surprise</a>
+    <div class="chapter-count"><span id="chapterNumber">01</span> <i>/</i> 06</div>
+  </header>
+
+  <main class="shell">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <section class="chapter active" data-chapter="0">
+      <div class="eyebrow"><span class="sparkle">✧</span> A PERSONAL MESSAGE FOR CHANTY</div>
+      <div class="hero-orbit">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-heart">♡</div>
+        <span class="orbit-dot dot-a">✦</span><span class="orbit-dot dot-b">✧</span>
+      </div>
+      <h1 class="display">Hey, <em>Chanty!</em></h1>
+      <p class="lead">You have received a very important message.<br>Well… important according to my standards. 😌</p>
+      <div class="pill">PRIVATE FRIENDSHIP TRANSMISSION <span>•</span> OPEN ONLY IF YOU'RE AWESOME</div>
+      <button class="primary" data-next>Let's see what this is <span>↗</span></button>
+      <p class="tiny-note">A little curiosity never hurt anybody. Probably.</p>
+    </section>
+
+    <section class="chapter" data-chapter="1">
+      <div class="eyebrow">CHAPTER 02 <span>·</span> THE FRIENDSHIP CHECK</div>
+      <h2 class="heading">First, a very serious<br><em>investigation.</em></h2>
+      <p class="lead">Answer this highly scientific question to prove you're qualified for the next step.</p>
+      <div class="quiz-card">
+        <div class="quiz-icon">🧐</div>
+        <p class="question">What is the official rule when friends make a plan?</p>
+        <div class="answers">
+          <button class="answer" data-answer="a">A. Say “I'll see” and disappear</button>
+          <button class="answer" data-answer="b">B. Show up and make memories</button>
+          <button class="answer" data-answer="c">C. Ask “who else is coming?” 😂</button>
+        </div>
+        <p class="feedback" id="quizFeedback" aria-live="polite">Choose wisely, Chanty. The committee is watching.</p>
+      </div>
+      <button class="primary hidden" id="quizNext" data-next>Okay, continue <span>↗</span></button>
+    </section>
+
+    <section class="chapter" data-chapter="2">
+      <div class="eyebrow">CHAPTER 03 <span>·</span> FOLLOW THE CLUES</div>
+      <h2 class="heading">A tiny treasure hunt<br><em>for a big reveal.</em></h2>
+      <p class="lead">Three little clues are hiding below. Tap each one to uncover the secret.</p>
+      <div class="clue-grid">
+        <button class="clue" data-clue="0"><span class="clue-number">01</span><span class="clue-art">📍</span><strong>Clue one</strong><small>Tap to uncover</small><span class="clue-reveal">It's a familiar place…</span></button>
+        <button class="clue" data-clue="1"><span class="clue-number">02</span><span class="clue-art">☀️</span><strong>Clue two</strong><small>Tap to uncover</small><span class="clue-reveal">The day is tomorrow!</span></button>
+        <button class="clue" data-clue="2"><span class="clue-number">03</span><span class="clue-art">⏰</span><strong>Clue three</strong><small>Tap to uncover</small><span class="clue-reveal">Be there at 10:00 AM.</span></button>
+      </div>
+      <p class="clue-status" id="clueStatus">0 of 3 clues discovered</p>
+      <button class="primary hidden" id="clueNext" data-next>I've found them all <span>↗</span></button>
+    </section>
+
+    <section class="chapter" data-chapter="3">
+      <div class="eyebrow">CHAPTER 04 <span>·</span> THE BIG MOMENT IS NEAR</div>
+      <div class="clock-card">
+        <div class="clock-face"><span>✧</span><strong id="countdown">TOMORROW</strong><span>✧</span></div>
+        <p class="clock-caption">A little date worth saving</p>
+      </div>
+      <h2 class="heading">Your calendar called.<br><em>It has plans.</em></h2>
+      <p class="lead">Wednesday, 30 December 2026<br><strong>10:00 in the morning.</strong></p>
+      <div class="mini-note">No alarm snoozing. This is a friendship-level emergency. 😂</div>
+      <button class="primary" data-next>Reveal the invitation <span>↗</span></button>
+    </section>
+
+    <section class="chapter" data-chapter="4">
+      <div class="eyebrow">CHAPTER 05 <span>·</span> A SEALED INVITATION</div>
+      <h2 class="heading">One little envelope.<br><em>One big question.</em></h2>
+      <p class="lead">Tap the envelope to open your very official invitation.</p>
+      <button class="envelope-wrap" id="openEnvelope" aria-label="Open invitation envelope">
+        <span class="envelope-glow"></span>
+        <span class="envelope">
+          <span class="envelope-paper"><span>You're invited!</span><small>to a little meetup ♡</small></span>
+          <span class="envelope-flap"></span><span class="envelope-front"></span>
+          <span class="envelope-seal">♥</span>
+        </span>
+        <span class="tap-hint" id="tapHint">TAP TO OPEN</span>
+      </button>
+      <p class="feedback" id="envelopeFeedback">P.S. This envelope contains zero bills and 100% friendship.</p>
+      <button class="primary hidden" id="envelopeNext" data-next>I'm ready for the details <span>↗</span></button>
+    </section>
+
+    <section class="chapter final-chapter" data-chapter="5">
+      <div class="eyebrow">CHAPTER 06 <span>·</span> MISSION: MEETUP</div>
+      <div class="confetti-zone" id="confettiZone"></div>
+      <div class="final-card">
+        <div class="final-top">✦ OFFICIAL FRIENDSHIP INVITATION ✦</div>
+        <div class="final-heart">♡</div>
+        <h2 class="final-title">CHANTY,<br><em>YOU'RE INVITED!</em></h2>
+        <p class="final-copy">Let's meet, catch up, laugh at random things<br>and create one more memory.</p>
+        <div class="details">
+          <div><span>WHEN</span><strong>Wednesday, 30 December 2026</strong></div>
+          <div><span>TIME</span><strong>10:00 AM</strong></div>
+          <div><span>WHERE</span><strong>College Gate 📍</strong></div>
+        </div>
+        <p class="final-warning">Attendance is highly appreciated. Excuses will be judged lovingly. 😂</p>
+      </div>
+      <h3 class="reply-title">So… can I count you in?</h3>
+      <div class="reply-buttons">
+        <button class="yes-button" id="yesBtn">YES, I'LL BE THERE! 💗</button>
+        <button class="maybe-button" id="maybeBtn">I NEED AN EXCUSE 😂</button>
+      </div>
+      <p class="reply-message" id="replyMessage" aria-live="polite"></p>
+      <button class="restart" id="restartBtn">↻ Replay the surprise</button>
+    </section>
+
+    <nav class="chapter-nav">
+      <button id="backBtn" class="back-button" disabled>← Back</button>
+      <span id="chapterLabel">A little hello</span>
+      <span class="nav-spark">✧</span>
+    </nav>
+  </main>
+  <footer>MADE WITH FRIENDSHIP, A LITTLE DRAMA & LOTS OF ♡</footer>
+  <script src="script.js"></script>
+</body>
+</html>
