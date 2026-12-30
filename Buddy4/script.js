@@ -567,7 +567,6 @@ $("#magicBox").addEventListener("click", () => {
 const memoryAnims = ["anim-fade-in", "anim-zoom-in", "anim-zoom-out", "anim-soft-rise"];
 
 function showMemory(index) {
-function showMemory(index) {
   const nextIndex = Math.max(0, Math.min(7, index));
   const img = $("#memoryPhoto"), placeholder = $("#memoryPlaceholder");
   const quoteBox = $("#memoryQuoteBox");
@@ -612,6 +611,7 @@ function showMemory(index) {
     loadNext();
   }
 }
+
 
 $("#memoryPrev").addEventListener("click", () => showMemory(memoryIndex - 1));
 $("#memoryNext").addEventListener("click", () => {
