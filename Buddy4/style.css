@@ -815,34 +815,38 @@ p { line-height: 1.4; margin: 0; }
   transform: translate(-50%, -14px) scale(1);
 }
 
-/* CHAPTER 05 — Memory Journey with Fade-In Animation */
+
+
+/* CHAPTER 05 — Larger 4:3 Memory Frame with Smooth Varied Animations */
 #chapter-5 .memory-stage {
-  width: min(620px, 94%);
+  width: min(860px, 96%);
+  max-height: 100%;
   background: var(--panel);
   border: 1px solid var(--line);
-  padding: 10px 14px;
-  border-radius: 20px;
+  padding: 12px 16px;
+  border-radius: 22px;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .memory-counter {
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   letter-spacing: 0.18em;
   color: var(--accent2);
   font-weight: 800;
 }
 
 .memory-photo-frame {
-  width: min(100%, 420px);
-  height: min(32svh, 230px);
-  border: 5px solid #fff;
-  border-radius: 8px;
+  width: min(100%, 720px, calc(58dvh * 4 / 3));
+  aspect-ratio: 4 / 3;
+  height: auto;
+  border: 6px solid #fff;
+  border-radius: 12px;
   background: #17132b;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.55);
   overflow: hidden;
   position: relative;
 }
@@ -853,16 +857,57 @@ p { line-height: 1.4; margin: 0; }
   object-fit: cover;
   display: none;
   opacity: 0;
+  will-change: transform, opacity;
 }
 
-.memory-photo-frame img.loaded {
+.memory-photo-frame img.loaded.anim-fade-in {
   display: block;
-  animation: photoFadeIn 1.1s ease forwards;
+  animation: memFadeIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes photoFadeIn {
+.memory-photo-frame img.loaded.anim-zoom-in {
+  display: block;
+  animation: memZoomIn 1.15s cubic-bezier(0.18, 0.88, 0.32, 1) forwards;
+}
+
+.memory-photo-frame img.loaded.anim-zoom-out {
+  display: block;
+  animation: memZoomOut 1.15s cubic-bezier(0.18, 0.88, 0.32, 1) forwards;
+}
+
+.memory-photo-frame img.loaded.anim-soft-rise {
+  display: block;
+  animation: memSoftRise 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.memory-photo-frame img.leaving {
+  display: block;
+  animation: memFadeOut 0.35s ease forwards !important;
+}
+
+@keyframes memFadeIn {
   from { opacity: 0; }
   to   { opacity: 1; }
+}
+
+@keyframes memZoomIn {
+  from { opacity: 0; transform: scale(0.84); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes memZoomOut {
+  from { opacity: 0; transform: scale(1.16); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes memSoftRise {
+  from { opacity: 0; transform: translateY(18px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes memFadeOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.96); }
 }
 
 .photo-placeholder {
@@ -1267,7 +1312,7 @@ p { line-height: 1.4; margin: 0; }
 .puzzle-layout { flex-direction: column; gap: 10px; max-height: none; }
   .puzzle-board { width: min(74vw, 44dvh, 300px); height: auto; aspect-ratio: 1; }
   .puzzle-pieces { width: min(44vw, 150px); height: auto; aspect-ratio: 1; }
-  .memory-photo-frame { height: min(30dvh, 210px); }
+ .memory-photo-frame { width: min(92vw, calc(52dvh * 4 / 3)); height: auto; aspect-ratio: 4 / 3; }
   .quiz-options { grid-template-columns: 1fr; gap: 6px; }
   .royal-guard { font-size: 1.5rem; top: 4%; }
   .royal-scroll { max-height: 70dvh; padding: 12px 14px; }
