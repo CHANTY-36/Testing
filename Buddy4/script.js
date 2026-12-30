@@ -563,30 +563,47 @@ $("#magicBox").addEventListener("click", () => {
   }
 });
 
-// CHAPTER 05 — Eight photographs with fade-in animation
-function showMemory(index) {
-  memoryIndex = Math.max(0, Math.min(7, index));
-  const img = $("#memoryPhoto"), placeholder = $("#memoryPlaceholder");
-  $("#memoryCounter").textContent = `MEMORY ${String(memoryIndex + 1).padStart(2, "0")} / 08`;
-  $("#memoryCaption").textContent = (CONFIG.memoryCaptions[memoryIndex] || "")
-    .replaceAll("{name1}", displayName("name1"))
-    .replaceAll("{name2}", displayName("name2"));
+// CHAPTER 05 — Eight 4:3 photographs with smooth fade/zoom animations
+const memoryAnims = ["anim-fade-in", "anim-zoom-in", "anim-zoom-out", "anim-soft-rise"];
 
-  img.classList.remove("loaded");
-  void img.offsetWidth;
-  img.onload = () => {
-    img.classList.add("loaded");
-    placeholder.classList.add("hidden");
+function showMemory(index) {
+  const nextIndex = Math.max(0, Math.min(7, index));
+  const img = $("#memoryPhoto"), placeholder = $("#memoryPlaceholder");
+  const isSwap = img.classList.contains("loaded") && nextIndex !== memoryIndex;
+
+  const loadNext = () => {
+    memoryIndex = nextIndex;
+    $("#memoryCounter").textContent = `MEMORY ${String(memoryIndex + 1).padStart(2, "0")} / 08`;
+    $("#memoryCaption").textContent = (CONFIG.memoryCaptions[memoryIndex] || "")
+      .replaceAll("{name1}", displayName("name1"))
+      .replaceAll("{name2}", displayName("name2"));
+
+    img.classList.remove("loaded", "leaving", ...memoryAnims);
+    void img.offsetWidth;
+
+    const animClass = memoryAnims[memoryIndex % memoryAnims.length];
+
+    img.onload = () => {
+      img.classList.add("loaded", animClass);
+      placeholder.classList.add("hidden");
+    };
+    img.onerror = () => {
+      img.removeAttribute("src");
+      img.classList.remove("loaded", "leaving", ...memoryAnims);
+      placeholder.classList.remove("hidden");
+      placeholder.textContent = `Add ${CONFIG.memoryPhotos[memoryIndex].split("/").pop()} to assets/photos/`;
+    };
+    img.src = CONFIG.memoryPhotos[memoryIndex];
+    $("#memoryPrev").disabled = memoryIndex === 0;
+    $("#memoryNext").textContent = memoryIndex === 7 ? "Continue →" : "Next memory →";
   };
-  img.onerror = () => {
-    img.removeAttribute("src");
-    img.classList.remove("loaded");
-    placeholder.classList.remove("hidden");
-    placeholder.textContent = `Add ${CONFIG.memoryPhotos[memoryIndex].split("/").pop()} to assets/photos/`;
-  };
-  img.src = CONFIG.memoryPhotos[memoryIndex];
-  $("#memoryPrev").disabled = memoryIndex === 0;
-  $("#memoryNext").textContent = memoryIndex === 7 ? "Continue →" : "Next memory →";
+
+  if (isSwap) {
+    img.classList.add("leaving");
+    setTimeout(loadNext, 320);
+  } else {
+    loadNext();
+  }
 }
 
 $("#memoryPrev").addEventListener("click", () => showMemory(memoryIndex - 1));
