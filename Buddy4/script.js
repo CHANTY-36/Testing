@@ -567,9 +567,11 @@ $("#magicBox").addEventListener("click", () => {
 const memoryAnims = ["anim-fade-in", "anim-zoom-in", "anim-zoom-out", "anim-soft-rise"];
 
 function showMemory(index) {
+function showMemory(index) {
   const nextIndex = Math.max(0, Math.min(7, index));
   const img = $("#memoryPhoto"), placeholder = $("#memoryPlaceholder");
-  const isSwap = img.classList.contains("loaded") && nextIndex !== memoryIndex;
+  const quoteBox = $("#memoryQuoteBox");
+  const isSwap = quoteBox.classList.contains("loaded") && nextIndex !== memoryIndex;
 
   const loadNext = () => {
     memoryIndex = nextIndex;
@@ -578,12 +580,16 @@ function showMemory(index) {
       .replaceAll("{name1}", displayName("name1"))
       .replaceAll("{name2}", displayName("name2"));
 
-    img.classList.remove("loaded", "leaving", ...memoryAnims);
-    void img.offsetWidth;
-
     const animClass = memoryAnims[memoryIndex % memoryAnims.length];
 
+    img.classList.remove("loaded", "leaving", ...memoryAnims);
+    quoteBox.classList.remove("loaded", "leaving", ...memoryAnims);
+    void quoteBox.offsetWidth;
+    quoteBox.classList.add("loaded", animClass);
+
     img.onload = () => {
+      img.classList.remove("leaving", ...memoryAnims);
+      void img.offsetWidth;
       img.classList.add("loaded", animClass);
       placeholder.classList.add("hidden");
     };
@@ -600,6 +606,7 @@ function showMemory(index) {
 
   if (isSwap) {
     img.classList.add("leaving");
+    quoteBox.classList.add("leaving");
     setTimeout(loadNext, 320);
   } else {
     loadNext();
