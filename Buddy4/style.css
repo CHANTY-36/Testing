@@ -969,8 +969,8 @@ p { line-height: 1.4; margin: 0; }
 
 /* CHAPTER 06 — Mystery Challenge */
 .mystery-card {
-  width: min(600px, 94%);
-  padding: 14px 18px;
+  width: min(900px, 94%);
+  padding: 18px 22px;
 }
 .quiz-progress {
   height: 5px;
