@@ -1056,10 +1056,14 @@ p { line-height: 1.4; margin: 0; }
   position: absolute;
   inset: 4% 6% 8%;
   display: flex;
-  z-index: 5;
+  z-index: 4;
   pointer-events: none;
   perspective: 1200px;
   overflow: hidden;
+}
+
+.palace-doors.open.closing {
+  z-index: 15;
 }
 
 .door {
@@ -1068,19 +1072,27 @@ p { line-height: 1.4; margin: 0; }
   background: linear-gradient(90deg, #2d180a, #8a5624, #2f1a0c);
   border: 8px ridge #d4a359;
   box-shadow: inset 0 0 45px rgba(0,0,0,0.65);
-  transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s 1.6s ease;
+  opacity: 1;
+  transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .door-left { transform-origin: left center; }
 .door-right { transform-origin: right center; }
 
 .palace-doors.open .door-left {
-  transform: rotateY(-108deg) translateX(-18%);
-  opacity: 0;
+  transform: rotateY(-92deg) translateX(-8%);
+  opacity: 1;
 }
 .palace-doors.open .door-right {
-  transform: rotateY(108deg) translateX(18%);
-  opacity: 0;
+  transform: rotateY(92deg) translateX(8%);
+  opacity: 1;
+}
+
+.palace-doors.open.closing .door-left,
+.palace-doors.open.closing .door-right {
+  transform: rotateY(0deg) translateX(0%);
+  opacity: 1;
+  transition: transform 1.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .royal-card-wrap {
