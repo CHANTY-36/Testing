@@ -732,8 +732,7 @@ $("#royalContinue").addEventListener("click", () => {
     btn.dataset.closing = "";
     btn.disabled = false;
     goTo(8);
-  }, 1450);
-});
+  }, 2200);
 
 // CHAPTER 08 — Grand Finale (unchanged)
 $("#finalYes").addEventListener("click", () => {
