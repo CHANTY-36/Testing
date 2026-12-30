@@ -673,18 +673,20 @@ function startRoyalSequence() {
   if (royalStarted) return;
   royalStarted = true;
   const stage = $("#countdownStage"), reveal = $("#royalReveal");
+  const doors = $("#palaceDoors");
   $("#royalContinue").classList.add("hidden");
+  doors.classList.remove("closing", "typing-hidden");
   let n = 5;
   const words = { 5: "FIVE", 4: "FOUR", 3: "THREE", 2: "TWO", 1: "ONE" };
   function tick() {
     $("#countNumber").textContent = n;
     $("#countWord").textContent = words[n];
-    $("#countNumber").animate([{ opacity: 0, transform: "scale(1.5)" }, { opacity: 1, transform: "scale(1)" }], { duration: 600 });
+    $("#countNumber").animate([{ opacity: 0, transform: "scale(1.5)" }, { opacity: 1, transform: "scale(1)" }], { duration: 420 });
     if (n === 1) {
       setTimeout(() => {
         stage.classList.add("hidden");
         reveal.classList.remove("hidden");
-        setTimeout(() => $("#palaceDoors").classList.add("open"), 550);
+        setTimeout(() => doors.classList.add("open"), 550);
         setTimeout(() => typeRoyalMessage(), 1300);
       }, CONFIG.countdownSpeed);
     } else {
@@ -697,11 +699,13 @@ function startRoyalSequence() {
 
 function typeRoyalMessage() {
   const box = $("#royalMessage");
+  const doors = $("#palaceDoors");
   box.textContent = "";
   const lines = CONFIG.royalMessage.map(line =>
     line.replaceAll("{name1}", displayName("name1")).replaceAll("{name2}", displayName("name2"))
   );
   let line = 0, char = 0;
+  let hidDoors = false;
   function type() {
     if (line >= lines.length) {
       $("#royalContinue").classList.remove("hidden");
@@ -709,6 +713,14 @@ function typeRoyalMessage() {
     }
     if (char < lines[line].length) {
       box.textContent += lines[line][char++];
+      if (!hidDoors) {
+        hidDoors = true;
+        setTimeout(() => {
+          if (doors && !doors.classList.contains("closing")) {
+            doors.classList.add("typing-hidden");
+          }
+        }, 280);
+      }
       box.scrollTop = box.scrollHeight;
       setTimeout(type, CONFIG.typingSpeed);
     } else {
@@ -727,31 +739,53 @@ $("#royalContinue").addEventListener("click", () => {
   btn.dataset.closing = "1";
   btn.disabled = true;
 
-  doors.classList.add("open", "closing");
+  doors.classList.remove("typing-hidden");
+  doors.classList.add("open");
+  void doors.offsetWidth;
+  doors.classList.add("closing");
+
   setTimeout(() => {
     btn.dataset.closing = "";
     btn.disabled = false;
     goTo(8);
   }, 2200);
+});
 
 // CHAPTER 08 — Grand Finale (unchanged)
 $("#finalYes").addEventListener("click", () => {
   $("#finalInvitation").classList.add("hidden");
-  $("#grandFinale").classList.remove("hidden");
+  const finale = $("#grandFinale");
+  finale.classList.remove("hidden");
+  const title = $(".final-title", finale);
+  if (title) {
+    title.style.animation = "none";
+    void title.offsetWidth;
+    title.style.animation = "";
+  }
+  $("#journeyFeedbackReply").textContent = "";
   loadFinalPhotos();
   startFireworks();
 });
 $("#finalNotYet").addEventListener("click", () => {
   goTo(0);
 });
+$("#likedJourneyYes").addEventListener("click", () => {
+  playTone(840, 0.14);
+  $("#journeyFeedbackReply").textContent = `That makes this whole universe worth it, ${displayName("name2")}! ❤️`;
+});
+$("#likedJourneyNo").addEventListener("click", () => {
+  playTone(320, 0.14, "triangle");
+  $("#journeyFeedbackReply").textContent = "Fair enough — every story can be tuned even better next time.";
+});
 $("#replayJourney").addEventListener("click", () => {
   royalStarted = false;
   const btn = $("#royalContinue");
   btn.dataset.closing = "";
   btn.disabled = false;
+  $("#journeyFeedbackReply").textContent = "";
   $("#countdownStage").classList.remove("hidden");
   $("#royalReveal").classList.add("hidden");
-  $("#palaceDoors").classList.remove("open", "closing");
+  $("#palaceDoors").classList.remove("open", "closing", "typing-hidden");
   goTo(0);
 });
 
