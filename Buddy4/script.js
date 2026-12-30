@@ -621,9 +621,9 @@ $("#memoryNext").addEventListener("click", () => {
 
 // CHAPTER 06 — Five mysteries (unchanged)
 const mysteryQuestions = [
-  { icon: "⭐", question: "I shine in the sky, but I am not the sun. What am I?", options: ["Star", "Cloud", "Mountain", "Ocean"], answer: "Star", hint: "Look up on a clear night." },
-  { icon: "🔎", question: "Find the hidden object: which symbol is the heart?", options: ["🌙", "🍀", "❤️", "🎈"], answer: "❤️", hint: "It is the symbol people use to show love." },
-  { icon: "🕒", question: "What has a face and two hands but no arms or legs?", options: ["A doll", "A clock", "A robot", "A book"], answer: "A clock", hint: "It helps you know the time." },
+  { icon: " ", question: "I shine in the sky, but I am not the sun. What am I?", options: ["Star", "Cloud", "Mountain", "Ocean"], answer: "Star", hint: "Look up on a clear night." },
+  { icon: " ", question: "Find the hidden object: which symbol is the heart?", options: ["🌙", "🍀", "❤️", "🎈"], answer: "❤️", hint: "It is the symbol people use to show love." },
+  { icon: " ", question: "What has a face and two hands but no arms or legs?", options: ["A doll", "A clock", "A robot", "A book"], answer: "A clock", hint: "It helps you know the time." },
   ...CONFIG.personalQuestions
 ];
 
