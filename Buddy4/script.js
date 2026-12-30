@@ -729,7 +729,20 @@ function typeRoyalMessage() {
   }
   type();
 }
-$("#royalContinue").addEventListener("click", () => goTo(8));
+$("#royalContinue").addEventListener("click", () => {
+  const btn = $("#royalContinue");
+  const doors = $("#palaceDoors");
+  if (btn.dataset.closing === "1") return;
+  btn.dataset.closing = "1";
+  btn.disabled = true;
+
+  doors.classList.add("open", "closing");
+  setTimeout(() => {
+    btn.dataset.closing = "";
+    btn.disabled = false;
+    goTo(8);
+  }, 1450);
+});
 
 // CHAPTER 08 — Grand Finale (unchanged)
 $("#finalYes").addEventListener("click", () => {
@@ -743,9 +756,12 @@ $("#finalNotYet").addEventListener("click", () => {
 });
 $("#replayJourney").addEventListener("click", () => {
   royalStarted = false;
+  const btn = $("#royalContinue");
+  btn.dataset.closing = "";
+  btn.disabled = false;
   $("#countdownStage").classList.remove("hidden");
   $("#royalReveal").classList.add("hidden");
-  $("#palaceDoors").classList.remove("open");
+  $("#palaceDoors").classList.remove("open", "closing");
   goTo(0);
 });
 
