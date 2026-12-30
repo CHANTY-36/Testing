@@ -57,16 +57,7 @@ const CONFIG = {
   ],
   royalMessage: [
     "Dear {name2},",
-    "Today, the stars seem to shine a little brighter because this day belongs to you.",
-    "May your days be filled with laughter that comes from the heart.",
-    "May every dream you hold find its own beautiful way to bloom.",
-    "Never forget how much happiness your presence can bring.",
-    "May courage walk beside you whenever a new road begins.",
-    "May kind people, warm memories and unexpected joys find you often.",
-    "Keep your beautiful spirit, your hopes and your wonderful smile.",
-    "You deserve moments that make you pause and say, ‘This is happiness.’",
-    "May the year ahead open doors to everything you have been wishing for.",
-    "And whenever life feels ordinary, remember that you are someone's extraordinary.",
+    "Today, the stars seem to shine a little brighter because this day belongs to you.",    
     "With love, warm wishes and a little magic — Happy Birthday, {name1}! ❤️"
   ],
   typingSpeed: 34,
