@@ -840,11 +840,11 @@ p { line-height: 1.4; margin: 0; }
 }
 
 .memory-photo-frame {
-  width: min(92vw, 340px, calc(54dvh * 7 / 14));
+  width: min(90vw, 420px, calc(54dvh * 7 / 14));
   aspect-ratio: 7 / 14;
   height: auto;
   border: 6px solid #fff;
-  border-radius: 12px;
+  border-radius: 14px;
   background: #17132b;
   box-shadow: 0 14px 38px rgba(0, 0, 0, 0.55);
   overflow: hidden;
@@ -1344,7 +1344,16 @@ p { line-height: 1.4; margin: 0; }
 .puzzle-layout { flex-direction: column; gap: 10px; max-height: none; }
   .puzzle-board { width: min(74vw, 44dvh, 300px); height: auto; aspect-ratio: 1; }
   .puzzle-pieces { width: min(44vw, 150px); height: auto; aspect-ratio: 1; }
-.memory-photo-frame { width: min(64vw, calc(50dvh * 7 / 14)); height: auto; aspect-ratio: 7 / 14; }
+.memory-photo-frame {
+    width: min(86vw, calc(52dvh * 7 / 14));
+    max-width: 86vw;
+    height: auto;
+    aspect-ratio: 7 / 14;
+  }
+  .memory-quote-box {
+    width: 90vw;
+    padding: 8px 12px;
+  }
   .quiz-options { grid-template-columns: 1fr; gap: 6px; }
   .royal-guard { font-size: 1.5rem; top: 4%; }
   .royal-scroll { max-height: 70dvh; padding: 12px 14px; }
