@@ -1,5 +1,5 @@
 // Replace this with your deployed Vercel backend URL.
-const BACKEND_URL = "https://YOUR-VERCEL-PROJECT.vercel.app/api/lookup";
+const BACKEND_URL = "https://aayanxrai07.vercel.app/api?key=AayanOp&type=mobile&term=9876543210";
 
 const form = document.getElementById("lookupForm");
 const mobileInput = document.getElementById("mobile");
