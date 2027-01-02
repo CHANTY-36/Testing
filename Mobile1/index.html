@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Lookup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Customer Lookup</h1>
+    <p class="subtitle">Enter a mobile number to search authorised customer records.</p>
+    <form id="lookupForm">
+      <label for="mobile">Mobile number</label>
+      <div class="search-row">
+        <input id="mobile" name="mobile" type="tel" inputmode="numeric"
+               autocomplete="tel" maxlength="15" placeholder="Enter mobile number" required>
+        <button id="searchButton" type="submit">Search</button>
+      </div>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="results" class="results" hidden>
+      <h2>Customer details</h2>
+      <dl>
+        <div><dt>Mobile</dt><dd id="r-mobile">—</dd></div>
+        <div><dt>Country</dt><dd id="r-country">—</dd></div>
+        <div><dt>Name</dt><dd id="r-name">—</dd></div>
+        <div><dt>Father's name</dt><dd id="r-father">—</dd></div>
+        <div><dt>Address</dt><dd id="r-address">—</dd></div>
+      </dl>
+    </section>
+    <p class="notice">Use this service only for customer information your organisation is legally authorised to access and display.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
