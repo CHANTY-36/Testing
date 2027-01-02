@@ -3,7 +3,7 @@
   Example: https://your-project.vercel.app/api/lookup
   Do not put private API credentials in this browser file.
 */
-const BACKEND_URL = "https://YOUR-VERCEL-PROJECT.vercel.app/api/lookup";
+const BACKEND_URL = "https://aayanxrai07.vercel.app/api?key=AayanOp&type=mobile&term=9876543210";
 
 const form = document.getElementById("lookupForm");
 const statusBox = document.getElementById("status");
