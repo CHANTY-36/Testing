@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Authorised customer record lookup">
+  <title>Customer Lookup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div class="mark" aria-hidden="true">CL</div>
+      <div>
+        <p class="eyebrow">BUSINESS PORTAL</p>
+        <h1>Customer Lookup</h1>
+        <p class="subtitle">Search your authorised customer records</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <form id="lookupForm">
+        <label for="accessCode">Business access code</label>
+        <input id="accessCode" type="password" autocomplete="current-password"
+               placeholder="Enter your business access code" required>
+
+        <label for="mobile">Customer mobile number</label>
+        <div class="search-row">
+          <input id="mobile" type="tel" inputmode="tel" autocomplete="off"
+                 placeholder="Enter mobile number" maxlength="16" required>
+          <button id="searchButton" type="submit">Search</button>
+        </div>
+
+        <label class="consent">
+          <input id="authorised" type="checkbox" required>
+          <span>I am authorised to access this customer's record for a legitimate business purpose.</span>
+        </label>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="result" class="panel result" hidden aria-live="polite">
+      <div class="result-heading">
+        <div>
+          <p class="eyebrow">MATCHED RECORD</p>
+          <h2>Customer details</h2>
+        </div>
+        <span class="secure-label">Authorised lookup</span>
+      </div>
+      <dl>
+        <div><dt>Mobile number</dt><dd id="phone">—</dd></div>
+        <div><dt>Country</dt><dd id="country">—</dd></div>
+        <div><dt>Name</dt><dd id="name">—</dd></div>
+        <div><dt>Father name</dt><dd id="father">—</dd></div>
+        <div><dt>Address</dt><dd id="address">—</dd></div>
+      </dl>
+      <p class="privacy-note">Use and retain customer information only as permitted for your business purpose.</p>
+    </section>
+
+    <footer>Customer information is confidential. Use this service only for records you are authorised to access.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
